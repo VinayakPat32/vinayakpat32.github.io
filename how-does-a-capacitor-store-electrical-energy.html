@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does a Capacitor Store Electrical Energy? (Class 12 Explained Simply)</title>
+<meta name="description" content="Learn how a capacitor stores electrical energy in its electric field, with the formula U = ½CV², a simple derivation, solved NCERT-style problems and real-life examples.">
+
+<!-- TODO: replace with your real page URL after publishing -->
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/how-does-a-capacitor-store-electrical-energy.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Does a Capacitor Store Electrical Energy? (Class 12 Explained Simply)">
+<meta property="og:description" content="A capacitor stores energy in the electric field between its plates. See why, with diagrams, the U = ½CV² formula and solved problems.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/how-does-a-capacitor-store-electrical-energy.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d91">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Does a Capacitor Store Electrical Energy? (Class 12 Explained Simply)",
+  "description": "How a capacitor stores energy in its electric field, the formula U = ½CV², derivation, solved problems and real-life examples for Class 12 students.",
+  "author": { "@type": "Organization", "name": "Physics Fiction" },
+  "publisher": { "@type": "Organization", "name": "Physics Fiction" },
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://YOUR-USERNAME.github.io/how-does-a-capacitor-store-electrical-energy.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Where is energy stored in a capacitor?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the electric field between the plates, not in the plates themselves. The energy density is u = ½ε₀E²." } },
+    { "@type": "Question", "name": "Why is the energy ½CV² and not CV²?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the voltage rises gradually from 0 to V during charging. The average voltage is V/2, so the work done is Q × V/2 = ½CV²." } },
+    { "@type": "Question", "name": "Does a capacitor store charge or energy?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both, but not in the way people expect. The net charge on a capacitor is zero (+Q on one plate, −Q on the other). What is stored is the separated charge, and with it, energy in the electric field." } },
+    { "@type": "Question", "name": "Can a capacitor store energy forever?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Real capacitors slowly lose charge through leakage in the dielectric, so the stored energy gradually dissipates." } },
+    { "@type": "Question", "name": "What happens to the energy when a capacitor is discharged?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is released as current through the circuit and converted into other forms, such as light in a flash, heat in a resistor or motion in a motor." } },
+    { "@type": "Question", "name": "Why does a dielectric increase capacitance?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The dielectric polarises and reduces the net electric field, which lowers the potential difference for the same charge. Since C = Q/V, the capacitance goes up." } }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --paper: #ffffff;
+    --ink: #14213d;
+    --muted: #55627a;
+    --line: #9aa8c2;
+    --rule: #dbe3f0;
+    --accent: #0f3d91;
+    --accent-soft: rgba(15, 61, 145, 0.12);
+    --tint: #e8eefa;
+    --warn: #b4430c;
+    --warn-bg: #fdf1e8;
+    --hl: #fff4c2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1522;
+      --paper: #151e30;
+      --ink: #e8edf7;
+      --muted: #9fb0cc;
+      --line: #6b7d9f;
+      --rule: #263350;
+      --accent: #7fb0ff;
+      --accent-soft: rgba(127, 176, 255, 0.16);
+      --tint: #1b2740;
+      --warn: #ffb27a;
+      --warn-bg: #2c2118;
+      --hl: #3a3515;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .site-bar {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-bar div {
+    max-width: 760px; margin: 0 auto; padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    font-weight: 600; font-size: 1rem;
+  }
+  .site-bar a { text-decoration: none; color: var(--ink); }
+  .site-bar span { color: var(--muted); font-weight: 400; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  h1, h2, h3 { font-family: Fraunces, Georgia, "Times New Roman", serif; line-height: 1.2; color: var(--ink); }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.75rem; margin: 56px 0 14px; scroll-margin-top: 20px; }
+  h3 { font-size: 1.2rem; margin: 28px 0 8px; }
+  p { margin: 0 0 1.1em; }
+
+  .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+
+  .answer {
+    background: var(--paper);
+    border-left: 5px solid var(--accent);
+    padding: 18px 22px;
+    border-radius: 0 10px 10px 0;
+    margin: 0 0 28px;
+  }
+  .answer p { margin: 0; }
+  .answer .formula { margin: 10px 0 0; }
+
+  .toc {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 6px 22px 14px;
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+  .toc summary { cursor: pointer; font-weight: 600; padding: 12px 0 6px; }
+  .toc ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+  .toc li { margin: 3px 0; break-inside: avoid; }
+  @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+  .formula {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    background: var(--hl);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin: 4px 0 14px;
+    overflow-wrap: anywhere;
+  }
+  .formula-block { margin: 6px 0 16px; }
+  .formula-block .formula { margin: 0 8px 8px 0; }
+
+  figure { margin: 28px 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 14px 12px; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 10px; }
+
+  .real {
+    background: var(--tint);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+  }
+  .real strong:first-child { color: var(--accent); }
+  .real p:last-child { margin-bottom: 0; }
+
+  .mistake {
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 20px;
+    margin: 22px 0;
+  }
+  .mistake p:last-child { margin-bottom: 0; }
+  .mistake strong:first-child { color: var(--warn); }
+
+  .table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { background: var(--tint); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+
+  ol.steps { padding-left: 1.3em; }
+  ol.steps li, ul li { margin-bottom: 0.55em; }
+
+  .problem {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 16px 20px 6px;
+    margin: 18px 0;
+  }
+  .problem h3 { margin-top: 0; }
+  .problem ul { padding-left: 1.2em; }
+
+  details.faq { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; margin: 10px 0; }
+  details.faq summary { cursor: pointer; font-weight: 600; padding: 14px 18px; }
+  details.faq p { padding: 0 18px; margin: 0 0 16px; }
+
+  .takeaways { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 22px 14px; }
+  .keep { color: var(--muted); margin-top: 24px; }
+
+  footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.95rem; }
+  footer div { max-width: 760px; margin: 0 auto; padding: 22px 20px 40px; }
+
+  /* Diagram styling (follows light/dark theme) */
+  svg text { fill: var(--ink); font-family: "Source Sans 3", system-ui, sans-serif; }
+  svg .q { fill: var(--muted); }
+  svg .ttl { font-weight: 600; font-size: 15px; }
+  svg .b { font-weight: 600; }
+  svg .edge { stroke: var(--line); fill: none; stroke-width: 1.25; }
+  svg .plate { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  svg .gapfill { fill: var(--tint); }
+  svg .hotbox { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  svg .field { stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  svg .dash { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+  svg .curve { stroke: var(--accent); stroke-width: 2; fill: none; }
+  svg .area { fill: var(--accent-soft); }
+  svg .arrow-edge { fill: var(--line); }
+  svg .arrow-field { fill: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+
+<body>
+<header class="site-bar">
+  <div>
+    <a href="/">Physics Fiction</a>
+    <span>Class 11 &amp; 12 Physics</span>
+  </div>
+</header>
+
+<main>
+<article>
+  <h1>How Does a Capacitor Store Electrical Energy? (Class 12 Explained Simply)</h1>
+  <p class="meta">By Physics Fiction &middot; Class 12 Physics &middot; NCERT Chapter 2: Electrostatic Potential and Capacitance &middot; 9 min read</p>
+
+  <div class="answer">
+    <p><strong>Quick answer:</strong> A capacitor stores electrical energy in the <strong>electric field between its two plates</strong>. A battery does work to separate positive and negative charge, and that work is stored as electric potential energy. The energy is given by:</p>
+    <p class="formula">U = &frac12; C V&sup2;</p>
+  </div>
+
+  <p>Ever wondered how your phone's camera flash charges for a few seconds and then releases a burst of light in a split second? The hero behind that flash is a capacitor. In this article, you will learn exactly how a capacitor stores energy, where that energy sits, how to derive the formula, and how to solve exam problems on it.</p>
+
+  <details class="toc" open>
+    <summary>What's in this article</summary>
+    <ol>
+      <li><a href="#picture">The idea in one everyday picture</a></li>
+      <li><a href="#what">What is a capacitor?</a></li>
+      <li><a href="#how">How a capacitor stores energy</a></li>
+      <li><a href="#capacitance">Capacitance</a></li>
+      <li><a href="#formula">The energy formula</a></li>
+      <li><a href="#derivation">Derivation of U = &frac12;CV&sup2;</a></li>
+      <li><a href="#dielectric">Effect of a dielectric</a></li>
+      <li><a href="#problems">Solved numerical problems</a></li>
+      <li><a href="#life">Everyday life examples</a></li>
+      <li><a href="#battery">Capacitor vs battery</a></li>
+      <li><a href="#mistakes">Common mistakes and exam tips</a></li>
+      <li><a href="#faq">FAQs</a></li>
+    </ol>
+  </details>
+
+  <h2 id="picture">The Idea in One Everyday Picture</h2>
+  <p>Think of the water tank on your terrace. A pump fills it, and when you open the tap, water rushes out. A capacitor works the same way, only with electric charge instead of water.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Water tank</th><th>Capacitor</th></tr></thead>
+      <tbody>
+        <tr><td>Pump</td><td>Battery</td></tr>
+        <tr><td>Water stored</td><td>Charge (Q)</td></tr>
+        <tr><td>Height of the water</td><td>Voltage (V)</td></tr>
+        <tr><td>Size of the tank</td><td>Capacitance (C)</td></tr>
+        <tr><td>Opening the tap</td><td>Discharging</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Keep this picture in mind. We will come back to it in every section.</p>
+
+  <h2 id="what">1. What Is a Capacitor?</h2>
+  <p>A capacitor is a device that stores electric charge and energy. In its simplest form, it has <strong>two conductors (plates) separated by an insulator</strong> called a <strong>dielectric</strong> (air, paper, mica, ceramic or plastic).</p>
+
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="f1t f1d">
+      <title id="f1t">A capacitor is two metal plates with an insulator between them</title>
+      <desc id="f1d">Two parallel metal plates of area A, separated by a gap d filled with a dielectric.</desc>
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-edge" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <text class="ttl" x="24" y="32">A capacitor is two metal plates with an insulator between them</text>
+      <rect class="gapfill" x="150" y="114" width="350" height="86"/>
+      <text class="b" x="325" y="154" text-anchor="middle" font-size="14">Dielectric (insulator)</text>
+      <text class="q" x="325" y="176" text-anchor="middle" font-size="12">Air, paper, mica or ceramic</text>
+      <rect class="plate" x="150" y="98" width="350" height="16" rx="3"/>
+      <text x="520" y="111" font-size="14">Metal plate, area A</text>
+      <rect class="plate" x="150" y="200" width="350" height="16" rx="3"/>
+      <text x="520" y="213" font-size="14">Metal plate, area A</text>
+      <line class="edge" x1="120" y1="114" x2="120" y2="200" marker-start="url(#a1)" marker-end="url(#a1)"/>
+      <text x="108" y="161" text-anchor="end" font-size="14">Gap d</text>
+      <text class="q" x="24" y="262" font-size="14">Bigger plates or a smaller gap means more capacitance: C = ε₀A / d</text>
+    </svg>
+    <figcaption>Figure 1: A parallel plate capacitor. Two plates of area A, separated by distance d, with a dielectric in between.</figcaption>
+  </figure>
+
+  <p>In circuit diagrams, a capacitor is drawn as two parallel lines. Unlike a battery, which stores energy through chemical reactions, a capacitor stores energy purely in an <strong>electric field</strong>. That is why it can charge and discharge very quickly.</p>
+  <div class="real"><p><strong>Spot one at home:</strong> look at your ceiling fan. The small box near the motor is a capacitor. It gives the fan the push it needs to start spinning. Your phone's camera flash and your laptop charger have capacitors too.</p></div>
+
+  <h2 id="how">2. How a Capacitor Stores Energy: Step by Step</h2>
+  <p>Let's connect an uncharged capacitor to a battery and watch what happens.</p>
+  <ol class="steps">
+    <li><strong>Electrons move.</strong> The battery pushes electrons from one plate to the other through the wires. Electrons cannot cross the dielectric gap.</li>
+    <li><strong>Plates become oppositely charged.</strong> One plate collects extra electrons and becomes negative (&minus;Q). The other loses electrons and becomes positive (+Q).</li>
+    <li><strong>An electric field builds up.</strong> The separated charges create an electric field in the gap, pointing from the positive to the negative plate.</li>
+    <li><strong>Work is stored.</strong> Each new electron has to be pushed against the repulsion of the charge already on the plate. The battery does work against this repulsion, and that work is stored as <strong>potential energy in the electric field</strong>.</li>
+    <li><strong>Current stops.</strong> When the potential difference across the capacitor equals the battery voltage, no more charge flows. The capacitor is fully charged.</li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 760 286" role="img" aria-labelledby="f2t f2d">
+      <title id="f2t">Charging separates charge and builds an electric field</title>
+      <desc id="f2d">Three panels: an uncharged capacitor, a capacitor while charging, and a fully charged capacitor with a strong field between the plates.</desc>
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-field" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <text class="ttl" x="24" y="30">Charging separates charge and builds an electric field</text>
+
+      <rect class="edge" x="24" y="48" width="208" height="214" rx="8"/>
+      <rect class="edge" x="48" y="100" width="160" height="12" rx="3"/>
+      <rect class="edge" x="48" y="196" width="160" height="12" rx="3"/>
+      <text class="b" x="128" y="76" text-anchor="middle" font-size="14">1. Uncharged</text>
+      <text class="q" x="128" y="236" text-anchor="middle" font-size="12">No charge on the plates</text>
+      <text class="q" x="128" y="252" text-anchor="middle" font-size="12">No electric field</text>
+
+      <rect class="edge" x="276" y="48" width="208" height="214" rx="8"/>
+      <rect class="edge" x="300" y="100" width="160" height="12" rx="3"/>
+      <rect class="edge" x="300" y="196" width="160" height="12" rx="3"/>
+      <text class="b" x="380" y="76" text-anchor="middle" font-size="14">2. Charging</text>
+      <text class="b" x="380" y="130" text-anchor="middle" font-size="15">+ +</text>
+      <line class="field" x1="380" y1="142" x2="380" y2="176" marker-end="url(#a2)"/>
+      <text class="b" x="380" y="192" text-anchor="middle" font-size="15">− −</text>
+      <text class="q" x="380" y="236" text-anchor="middle" font-size="12">Electrons flow round the circuit</text>
+      <text class="q" x="380" y="252" text-anchor="middle" font-size="12">Charge and field grow</text>
+
+      <rect class="hotbox" x="528" y="48" width="208" height="214" rx="8"/>
+      <rect class="edge" x="552" y="100" width="160" height="12" rx="3"/>
+      <rect class="edge" x="552" y="196" width="160" height="12" rx="3"/>
+      <text class="b" x="632" y="76" text-anchor="middle" font-size="14">3. Fully charged</text>
+      <text class="b" x="632" y="130" text-anchor="middle" font-size="15">+ + + + +</text>
+      <line class="field" x1="592" y1="142" x2="592" y2="176" marker-end="url(#a2)"/>
+      <line class="field" x1="632" y1="142" x2="632" y2="176" marker-end="url(#a2)"/>
+      <line class="field" x1="672" y1="142" x2="672" y2="176" marker-end="url(#a2)"/>
+      <text class="b" x="632" y="192" text-anchor="middle" font-size="15">− − − − −</text>
+      <text class="q" x="632" y="236" text-anchor="middle" font-size="12">Plate voltage = battery voltage</text>
+      <text class="q" x="632" y="252" text-anchor="middle" font-size="12">No more current flows</text>
+    </svg>
+    <figcaption>Figure 2: Three stages of charging, from uncharged to fully charged.</figcaption>
+  </figure>
+
+  <p><strong>Think of a spring.</strong> The more you compress a spring, the harder it pushes back, and the more energy you store. Similarly, the more charge on a capacitor, the harder it becomes to add more, and the more energy is stored.</p>
+
+  <div class="real">
+    <p><strong>Real-life example: the camera flash.</strong> When you switch on the flash, the battery slowly charges a capacitor. You may hear a faint whine, and a light tells you it is ready. Press the button, and the capacitor empties all its stored energy through the bulb in about a thousandth of a second. The result is one bright flash. The battery alone could not release energy this fast.</p>
+    <p>In the water-tank picture: the pump fills the tank slowly (charging), and opening a wide tap empties it in a rush (the flash).</p>
+  </div>
+
+  <h2 id="capacitance">3. Capacitance: How Much Charge Can It Hold?</h2>
+  <p>Capacitance (C) tells you how much charge a capacitor stores per unit potential difference.</p>
+  <div class="formula-block"><span class="formula">C = Q / V</span></div>
+  <ul>
+    <li><strong>SI unit:</strong> farad (F). 1 F = 1 coulomb per volt.</li>
+    <li><strong>Practical units:</strong> microfarad (1 &micro;F = 10<sup>&minus;6</sup> F), nanofarad (1 nF = 10<sup>&minus;9</sup> F), picofarad (1 pF = 10<sup>&minus;12</sup> F).</li>
+  </ul>
+  <div class="real"><p><strong>Tank picture:</strong> capacitance is the size of the tank. A wide tank holds more water for the same water height. In the same way, a capacitor with bigger plates holds more charge for the same voltage.</p></div>
+  <p>For a parallel plate capacitor with air between the plates:</p>
+  <div class="formula-block"><span class="formula">C = &epsilon;&#8320;A / d</span></div>
+  <p>With a dielectric of constant K: <span class="formula">C = K&epsilon;&#8320;A / d</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>If you...</th><th>Capacitance becomes...</th></tr></thead>
+      <tbody>
+        <tr><td>Increase plate area A</td><td>Increases</td></tr>
+        <tr><td>Increase plate separation d</td><td>Decreases</td></tr>
+        <tr><td>Insert a dielectric (K &gt; 1)</td><td>Increases by a factor K</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="formula">4. The Energy Stored in a Capacitor: Formula</h2>
+  <p>The energy stored can be written in three equivalent forms:</p>
+  <div class="formula-block">
+    <span class="formula">U = &frac12;CV&sup2;</span>
+    <span class="formula">U = &frac12;QV</span>
+    <span class="formula">U = Q&sup2; / 2C</span>
+  </div>
+  <p><strong>Which one should you use?</strong></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Given in the problem</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>C and V</td><td>U = &frac12;CV&sup2;</td></tr>
+        <tr><td>Q and V</td><td>U = &frac12;QV</td></tr>
+        <tr><td>Q and C</td><td>U = Q&sup2; / 2C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The energy per unit volume of the electric field between the plates, called <strong>energy density</strong>, is:</p>
+  <div class="formula-block"><span class="formula">u = &frac12;&epsilon;&#8320;E&sup2;</span></div>
+  <p>This formula shows that the energy really does live in the field, since it depends only on the electric field strength E.</p>
+
+  <div class="mistake">
+    <p><strong>Common mistake:</strong> Many students write U = QV. This is wrong. The potential difference rises from 0 to V as the capacitor charges, so the <em>average</em> voltage during charging is V/2. That is where the &frac12; comes from.</p>
+  </div>
+
+  <div class="real">
+    <p><strong>Why the &frac12;? Use the tank picture.</strong> When you fill a tank, the first litres go in easily. The last litres need more effort because the water level is already high. The average effort is half of the final effort. A capacitor behaves the same way: the first charge is easy to push, but each new charge faces more repulsion. So the work done is Q &times; (average voltage) = Q &times; V/2.</p>
+    <p><strong>How much energy is that, really?</strong> A 1000 &micro;F capacitor charged to 12 V stores &frac12; &times; 0.001 &times; 12&sup2; = 0.072 J. That is about the energy needed to lift a 100 g chocolate bar by 7 cm. It is small, but a capacitor can release it very quickly.</p>
+  </div>
+
+  <h2 id="derivation">5. Derivation of U = &frac12;CV&sup2;</h2>
+  <p>Suppose the capacitor already holds charge q. The potential difference across it is V = q/C. To bring a tiny extra charge dq from one plate to the other, the work done is:</p>
+  <div class="formula-block"><span class="formula">dW = V dq = (q/C) dq</span></div>
+  <p>To charge the capacitor from 0 to Q, add up all these small pieces:</p>
+  <div class="formula-block"><span class="formula">W = &int;<sub>0</sub><sup>Q</sup> (q/C) dq = (1/C) &times; (Q&sup2;/2) = Q&sup2; / 2C</span></div>
+  <p>This work is stored as energy, so:</p>
+  <div class="formula-block"><span class="formula">U = Q&sup2; / 2C = &frac12;CV&sup2; = &frac12;QV</span></div>
+
+  <p>The graph of V against Q is a straight line through the origin (V = Q/C). The <strong>area under the line</strong> is a triangle with base Q and height V, so the energy is <strong>&frac12; &times; Q &times; V</strong>. If you ever forget the &frac12;, remember this triangle.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 296" role="img" aria-labelledby="f3t f3d">
+      <title id="f3t">The area under the V–Q line is the stored energy</title>
+      <desc id="f3d">A straight line graph of potential difference V against charge Q. The triangle under the line has area one half Q times V, which equals the energy stored.</desc>
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-edge" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <text class="ttl" x="24" y="28">The area under the V–Q line is the stored energy</text>
+      <polygon class="area" points="120,240 560,240 560,80"/>
+      <line class="edge" x1="120" y1="240" x2="660" y2="240" marker-end="url(#a3)"/>
+      <line class="edge" x1="120" y1="240" x2="120" y2="58" marker-end="url(#a3)"/>
+      <line class="dash" x1="560" y1="80" x2="560" y2="240"/>
+      <line class="dash" x1="120" y1="80" x2="560" y2="80"/>
+      <line class="curve" x1="120" y1="240" x2="560" y2="80"/>
+      <text class="b" x="548" y="202" text-anchor="end" font-size="14">Area = ½ × Q × V</text>
+      <text class="q" x="548" y="220" text-anchor="end" font-size="12">is the energy stored</text>
+      <text x="236" y="146" font-size="14">Slope = 1/C</text>
+      <text x="560" y="68" text-anchor="middle" font-size="14">(Q, V)</text>
+      <text x="108" y="84" text-anchor="end" font-size="14">V</text>
+      <text x="560" y="258" text-anchor="middle" font-size="14">Q</text>
+      <text class="q" x="108" y="256" text-anchor="end" font-size="14">0</text>
+      <text class="q" x="134" y="62" font-size="12">Potential difference, V</text>
+      <text class="q" x="390" y="282" text-anchor="middle" font-size="12">Charge on the plate, Q</text>
+    </svg>
+    <figcaption>Figure 3: V against Q for a capacitor. The shaded triangle is the stored energy.</figcaption>
+  </figure>
+
+  <div class="real"><p><strong>In plain words:</strong> the first bit of charge is easy to move, so it costs almost no energy. As the plates fill up, every new bit costs more. Add up all these small costs and you get the area of the triangle, &frac12;QV.</p></div>
+
+  <h2 id="dielectric">6. Effect of a Dielectric on Stored Energy</h2>
+  <p>When you insert a dielectric, its molecules polarise and produce an electric field opposite to the original one. This reduces the net field, so for the same charge the potential difference drops and the capacitance rises to KC.</p>
+  <div class="real"><p><strong>Everyday picture:</strong> a dielectric acts like a wider tank. The same amount of charge now sits at a lower voltage, so the capacitor can hold more charge for the same battery voltage.</p></div>
+  <p>What happens to the energy depends on what is kept constant:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Battery connected (V constant)</th><th>Battery disconnected (Q constant)</th></tr></thead>
+      <tbody>
+        <tr><td>Capacitance</td><td>Becomes KC</td><td>Becomes KC</td></tr>
+        <tr><td>Charge</td><td>Increases to KQ</td><td>Stays Q</td></tr>
+        <tr><td>Voltage</td><td>Stays V</td><td>Decreases to V/K</td></tr>
+        <tr><td>Energy</td><td>Increases to K &times; U</td><td>Decreases to U / K</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In the second case, the energy decreases because the dielectric is pulled into the gap by the field, and the field does positive work on it. This is a frequent board exam question.</p>
+
+  <h2 id="problems">7. Solved Numerical Problems</h2>
+
+  <div class="problem">
+    <h3>Problem 1 (Basic)</h3>
+    <p>Find the energy stored in a 10 &micro;F capacitor charged to 100 V.</p>
+    <ul>
+      <li>C = 10 &micro;F = 10 &times; 10<sup>&minus;6</sup> F = 10<sup>&minus;5</sup> F; V = 100 V</li>
+      <li>U = &frac12;CV&sup2; = &frac12; &times; 10<sup>&minus;5</sup> &times; (100)&sup2; = &frac12; &times; 10<sup>&minus;5</sup> &times; 10<sup>4</sup></li>
+      <li><strong>U = 0.05 J</strong></li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 2 (Intermediate)</h3>
+    <p>A 2 &micro;F capacitor carries a charge of 400 &micro;C. Find the energy stored.</p>
+    <ul>
+      <li>Q = 400 &times; 10<sup>&minus;6</sup> C = 4 &times; 10<sup>&minus;4</sup> C; C = 2 &times; 10<sup>&minus;6</sup> F</li>
+      <li>U = Q&sup2; / 2C = (4 &times; 10<sup>&minus;4</sup>)&sup2; / (2 &times; 2 &times; 10<sup>&minus;6</sup>) = 16 &times; 10<sup>&minus;8</sup> / 4 &times; 10<sup>&minus;6</sup></li>
+      <li><strong>U = 4 &times; 10<sup>&minus;2</sup> J = 0.04 J</strong></li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 3 (NCERT style)</h3>
+    <p>Two capacitors of 2 &micro;F and 3 &micro;F are connected in parallel across a 100 V supply. Find the total energy stored.</p>
+    <ul>
+      <li>In parallel, C = 2 + 3 = 5 &micro;F = 5 &times; 10<sup>&minus;6</sup> F</li>
+      <li>U = &frac12;CV&sup2; = &frac12; &times; 5 &times; 10<sup>&minus;6</sup> &times; (100)&sup2; = &frac12; &times; 5 &times; 10<sup>&minus;2</sup></li>
+      <li><strong>U = 0.025 J</strong></li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 4 (Real life: camera flash)</h3>
+    <p>A camera flash uses a 100 &micro;F capacitor charged to 300 V (values chosen for illustration). (a) Find the energy stored. (b) If this energy is released in 1 ms, find the average power.</p>
+    <ul>
+      <li>C = 100 &times; 10<sup>&minus;6</sup> F = 10<sup>&minus;4</sup> F; V = 300 V</li>
+      <li>(a) U = &frac12;CV&sup2; = &frac12; &times; 10<sup>&minus;4</sup> &times; (300)&sup2; = <strong>4.5 J</strong></li>
+      <li>(b) P = U / t = 4.5 / 10<sup>&minus;3</sup> = <strong>4500 W (4.5 kW)</strong></li>
+    </ul>
+    <p>A small battery cannot deliver 4.5 kW. But it can fill a capacitor slowly over a few seconds, and the capacitor then releases the energy in a flash. That is why camera flashes use capacitors.</p>
+  </div>
+
+  <div class="mistake">
+    <p><strong>Exam tip:</strong> Always convert &micro;F to F before substituting, and write the unit (joule) in your final answer. Examiners deduct marks for both.</p>
+  </div>
+
+  <h2 id="life">8. Where Do We See This in Everyday Life?</h2>
+  <ul>
+    <li><strong>Camera flash:</strong> a capacitor charges slowly from the battery, then dumps its energy through the flash tube in a fraction of a second.</li>
+    <li><strong>Defibrillators:</strong> a large capacitor stores energy and delivers a controlled shock to restart the heart.</li>
+    <li><strong>Ceiling fans and motors:</strong> a capacitor provides the phase shift needed to start the motor turning.</li>
+    <li><strong>Touchscreens:</strong> your finger changes the capacitance at a point on the screen, and that is how the phone detects your touch.</li>
+    <li><strong>Chargers and laptops:</strong> capacitors smooth out the voltage so the device gets steady power.</li>
+    <li><strong>Supercapacitors:</strong> used in regenerative braking and some electric vehicles to capture and release energy quickly.</li>
+  </ul>
+
+  <h2 id="battery">9. Capacitor vs. Battery: Quick Comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Capacitor</th><th>Battery</th></tr></thead>
+      <tbody>
+        <tr><td>How it stores energy</td><td>Electric field</td><td>Chemical reactions</td></tr>
+        <tr><td>Charge/discharge speed</td><td>Very fast</td><td>Slower</td></tr>
+        <tr><td>Energy stored per kg</td><td>Low</td><td>High</td></tr>
+        <tr><td>Lifespan</td><td>Very long (many cycles)</td><td>Limited cycles</td></tr>
+        <tr><td>Typical use</td><td>Short bursts, smoothing, timing</td><td>Long-lasting supply</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="mistakes">10. Common Mistakes and Exam Tips</h2>
+  <ul>
+    <li><strong>Forgetting the &frac12;</strong> in U = &frac12;CV&sup2;.</li>
+    <li><strong>Mixing up the two dielectric cases.</strong> Always ask first: is the battery connected or disconnected?</li>
+    <li><strong>Not converting units.</strong> &micro;F must become F before you calculate.</li>
+    <li><strong>Saying energy is stored "in the plates."</strong> It is stored in the electric field between them.</li>
+  </ul>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <details class="faq">
+    <summary>Where is energy stored in a capacitor?</summary>
+    <p>In the electric field between the plates, not in the plates themselves. The energy density is u = &frac12;&epsilon;&#8320;E&sup2;.</p>
+  </details>
+  <details class="faq">
+    <summary>Why is the energy &frac12;CV&sup2; and not CV&sup2;?</summary>
+    <p>Because the voltage rises gradually from 0 to V during charging. The average voltage is V/2, so the work done is Q &times; V/2 = &frac12;CV&sup2;.</p>
+  </details>
+  <details class="faq">
+    <summary>Does a capacitor store charge or energy?</summary>
+    <p>Both, but not in the way people expect. The net charge on a capacitor is zero (+Q on one plate, &minus;Q on the other). What is stored is the <em>separated</em> charge, and with it, energy in the electric field.</p>
+  </details>
+  <details class="faq">
+    <summary>Can a capacitor store energy forever?</summary>
+    <p>No. Real capacitors slowly lose charge through leakage in the dielectric, so the stored energy gradually dissipates.</p>
+  </details>
+  <details class="faq">
+    <summary>What happens to the energy when a capacitor is discharged?</summary>
+    <p>It is released as current through the circuit and converted into other forms, such as light in a flash, heat in a resistor or motion in a motor.</p>
+  </details>
+  <details class="faq">
+    <summary>Why does a dielectric increase capacitance?</summary>
+    <p>The dielectric polarises and reduces the net electric field, which lowers the potential difference for the same charge. Since C = Q/V, the capacitance goes up.</p>
+  </details>
+
+  <h2>Key Takeaways</h2>
+  <div class="takeaways">
+    <ul>
+      <li>A capacitor stores energy in the <strong>electric field</strong> between its plates.</li>
+      <li>The energy is <strong>U = &frac12;CV&sup2; = &frac12;QV = Q&sup2;/2C</strong>.</li>
+      <li>A dielectric changes the stored energy differently depending on whether <strong>V or Q</strong> is constant.</li>
+    </ul>
+    <p><strong>Remember it like this:</strong> battery = pump, capacitor = tank, charge = water, voltage = water height. The bigger the tank and the higher the water, the more energy is stored.</p>
+  </div>
+  <p class="keep"><strong>Keep learning:</strong> capacitors in series and parallel, electric potential, Gauss's law, and dielectrics and polarisation.</p>
+  <!-- TODO: add internal links to your related Physics Fiction posts here -->
+</article>
+</main>
+
+<footer>
+  <div>&copy; Physics Fiction. Written for Class 11 and 12 students and curious beginners.</div>
+</footer>
+</body>
+</html>
