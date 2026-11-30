@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phir Hera Pheri: 21 Din Mein Paisa Double</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 30px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      background: #1f2438;
+      width: 100%;
+      max-width: 750px;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border: 2px solid #f59e0b;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px dashed #f59e0b;
+      padding-bottom: 15px;
+    }
+
+    .header h1 {
+      color: #fbbf24;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      color: #cbd5e1;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-size: 0.85rem;
+      color: #fcd34d;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .input-group input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #fbbf24;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-generate {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .btn-generate:hover {
+      background: #fbbf24;
+    }
+
+    .btn-reset {
+      background: #ef4444;
+      color: #ffffff;
+      flex: 0.4;
+    }
+
+    .btn-reset:hover {
+      background: #dc2626;
+    }
+
+    #output-section {
+      display: none;
+      margin-top: 30px;
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 5px solid #22c55e;
+    }
+
+    .dialogue-box {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: #1e293b;
+      border-radius: 8px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .character {
+      font-weight: bold;
+      color: #fbbf24;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .highlight {
+      color: #4ade80;
+      font-weight: bold;
+    }
+
+    .ending-banner {
+      text-align: center;
+      margin-top: 20px;
+      padding: 12px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>💰 Lakshmi Chit Fund Simulator</h1>
+      <p>21 Din Mein Paisa Double — Fill the details &amp; start the chaos!</p>
+    </div>
+
+    <form id="memeForm">
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="name">1. Your Name</label>
+          <input type="text" id="name" placeholder="e.g., Raju" required />
+        </div>
+
+        <div class="input-group">
+          <label for="age">2. Your Age</label>
+          <input type="number" id="age" placeholder="e.g., 25" required />
+        </div>
+
+        <div class="input-group">
+          <label for="friend">3. Best Friend's Name</label>
+          <input type="text" id="friend" placeholder="e.g., Shyam" required />
+        </div>
+
+        <div class="input-group">
+          <label for="money">4. Investment Amount (₹)</label>
+          <input type="text" id="money" placeholder="e.g., 50,000" required />
+        </div>
+
+        <div class="input-group">
+          <label for="item">5. Item to Sell for Extra Cash</label>
+          <input type="text" id="item" placeholder="e.g., Old Phone" required />
+        </div>
+
+        <div class="input-group">
+          <label for="food">6. Favorite Food</label>
+          <input type="text" id="food" placeholder="e.g., Vada Pav" required />
+        </div>
+
+        <div class="input-group">
+          <label for="place">7. Secret Hiding Spot</label>
+          <input type="text" id="place" placeholder="e.g., Under the bed" required />
+        </div>
+
+        <div class="input-group">
+          <label for="fear">8. Your Biggest Fear</label>
+          <input type="text" id="fear" placeholder="e.g., Cockroaches" required />
+        </div>
+
+        <div class="input-group">
+          <label for="vehicle">9. Escape Vehicle</label>
+          <input type="text" id="vehicle" placeholder="e.g., Auto Rickshaw" required />
+        </div>
+
+        <div class="input-group">
+          <label for="animal">10. Any Wild Animal</label>
+          <input type="text" id="animal" placeholder="e.g., Gorilla" required />
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-generate">🚀 Generate Meme Script</button>
+        <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+      </div>
+    </form>
+
+    <div id="output-section">
+      <div id="story-container"></div>
+      <div class="ending-banner">🚨 21 DIN KHATAM! LAKSHMI CHIT FUND FARAR! 🚨</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('memeForm');
+    const outputSection = document.getElementById('output-section');
+    const storyContainer = document.getElementById('story-container');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevents page reload
+
+      // Grab all user inputs
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const friend = document.getElementById('friend').value.trim();
+      const money = document.getElementById('money').value.trim();
+      const item = document.getElementById('item').value.trim();
+      const food = document.getElementById('food').value.trim();
+      const place = document.getElementById('place').value.trim();
+      const fear = document.getElementById('fear').value.trim();
+      const vehicle = document.getElementById('vehicle').value.trim();
+      const animal = document.getElementById('animal').value.trim();
+
+      // Array of dialogues matching the Python script
+      const dialogues = [
+        {
+          character: "🤓 Babu Bhaiya:",
+          line: `Utha le re baba, utha le! Mereko nahi, is <span class="highlight">${name}</span> ko utha le!`
+        },
+        {
+          character: "😎 Raju:",
+          line: `Sirf <span class="highlight">${age}</span> saal ki umar mein karodpati banne ka mauka mil raha hai! Bilkul riks nahi lene ka!`
+        },
+        {
+          character: "😤 Shyam:",
+          line: `Dekh <span class="highlight">${name}</span>, yeh <span class="highlight">${friend}</span> bahut bada chor hai! Iske chakkar mein mat pad, barbaad ho jayega!`
+        },
+        {
+          character: "🤑 Raju:",
+          line: `Zor zor se bolke sabko scheme bata de! 21 din mein <span class="highlight">₹${money}</span> seedha double!`
+        },
+        {
+          character: "🗑️ Kachra Seth:",
+          line: `Is <span class="highlight">${item}</span> ka... 150 rupiya dega! Lena hai toh le, warna kat le!`
+        },
+        {
+          character: "🍛 Babu Bhaiya:",
+          line: `Aee Raju! Pehle <span class="highlight">${food}</span> khane ka intezam kar! Khali pet mere dimaag ki batti nahi jalti!`
+        },
+        {
+          character: "🤫 Babu Bhaiya:",
+          line: `Aee <span class="highlight">${name}</span>! Chilla chilla ke sabko bata de ki maal <span class="highlight">${place}</span> mein rakha hai!`
+        },
+        {
+          character: "😡 Tiwari Seth:",
+          line: `Agar mera paisa wapas nahi mila, toh tere ghar pe <span class="highlight">${fear}</span> chhod dunga! Samjha kya?!`
+        },
+        {
+          character: "🔫 Totla Seth:",
+          line: `Aee <span class="highlight">${name}</span>! Teri <span class="highlight">${vehicle}</span> ko toh main phod dalunga! Mera maal kidhar hai?!`
+        },
+        {
+          character: "🦍 Babu Bhaiya:",
+          line: `Dekh Raju! Peeche <span class="highlight">${animal}</span> pada hai aur aage khaai! Yeh <span class="highlight">${name}</span> hi humko marwayega!`
+        },
+        {
+          character: "🔨 Shyam:",
+          line: `Khopdi tod, <span class="highlight">${name}</span> ka khopdi tod! Yeh sab iska hi plan tha!`
+        }
+      ];
+
+      // Build HTML output
+      storyContainer.innerHTML = dialogues.map(d => `
+        <div class="dialogue-box">
+          <span class="character">${d.character}</span>
+          ${d.line}
+        </div>
+      `).join('');
+
+      // Show the output section and scroll to it smoothly
+      outputSection.style.display = 'block';
+      outputSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function resetForm() {
+      form.reset();
+      outputSection.style.display = 'none';
+      storyContainer.innerHTML = '';
+    }
+  </script>
+
+</body>
+</html>
