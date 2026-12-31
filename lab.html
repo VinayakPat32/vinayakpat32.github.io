@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Physics Lab | Simulations & Calculators - Physics Fiction</title>
+  <meta name="description" content="Experiment with physics using free interactive simulations and calculators. Explore projectile motion, a simple pendulum and Hooke's law at Physics Fiction.">
+  <link rel="canonical" href="https://physicsfiction.org/lab.html">
+  <meta name="theme-color" content="#080d19">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive Physics Lab | Physics Fiction">
+  <meta property="og:description" content="Learn by experimenting with free physics simulations and calculators.">
+  <meta property="og:url" content="https://physicsfiction.org/lab.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zjtfxdwa7v");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01LZGJX8DS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-01LZGJX8DS');
+  </script>
+  <style>
+    :root{--bg:#080d19;--surface:#101a2c;--surface2:#14223a;--line:rgba(180,204,238,.14);--text:#f4f7fc;--muted:#a8b5c9;--gold:#f2c15d;--cyan:#65d8ed;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,13,25,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 21px "Space Grotesk",sans-serif;text-decoration:none}.brand span{color:var(--gold)}.navlinks{display:flex;gap:24px;align-items:center}.navlinks a{font-size:13px;color:var(--muted);text-decoration:none}.navlinks a:hover,.navlinks a[aria-current=page]{color:var(--gold)}.toggle{display:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 11px;font-size:18px}
+    .hero{padding:82px 0 66px;background:radial-gradient(ellipse at 80% 15%,rgba(58,137,190,.2),transparent 38%),linear-gradient(180deg,#0b1528,var(--bg))}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);font-weight:700}.hero h1{font:700 clamp(38px,6vw,64px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-2px;max-width:780px;margin:17px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:680px;color:var(--muted);font-size:17px;margin:0}
+    main section{padding:58px 0}.section-head{margin-bottom:26px}.section-head h2{font:600 clamp(25px,4vw,34px) "Space Grotesk",sans-serif;margin:0 0 8px}.section-head p{color:var(--muted);font-size:14px;max-width:650px;margin:0}
+    .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tool{display:flex;flex-direction:column;min-height:285px;padding:25px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--surface2),var(--surface));text-decoration:none;transition:transform .2s,border-color .2s}.tool:hover{transform:translateY(-4px);border-color:rgba(101,216,237,.5)}.icon{font-size:29px}.tool h3{font:600 20px "Space Grotesk",sans-serif;margin:18px 0 8px}.tool p{font-size:13px;color:var(--muted);margin:0 0 20px}.tool-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--cyan);font-size:12px;font-weight:700}.type{border:1px solid rgba(101,216,237,.2);background:rgba(101,216,237,.08);border-radius:30px;padding:4px 9px;color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+    .how{background:#0c1423;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.step b{display:block;color:var(--gold);font:600 16px "Space Grotesk",sans-serif;margin-bottom:7px}.step p{font-size:13px;color:var(--muted);margin:0}
+    .note{padding:18px 20px;border-left:3px solid var(--gold);background:rgba(242,193,93,.07);border-radius:0 10px 10px 0;color:var(--muted);font-size:13px;margin-top:25px}.note strong{color:var(--text)}
+    .more{padding:55px 0;text-align:center}.more h2{font:600 28px "Space Grotesk",sans-serif;margin:0 0 9px}.more p{color:var(--muted);margin:0 auto 20px;max-width:620px;font-size:14px}.btn{display:inline-block;padding:11px 18px;background:var(--gold);color:#111827;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#8290a5;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--muted);text-decoration:none}
+    @media(max-width:800px){.tools{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}@media(max-width:620px){.wrap{width:calc(100% - 34px)}.nav{height:64px}.toggle{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 22px;background:#0c1423;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.hero{padding:65px 0 55px}.hero p{font-size:15px}.tools{grid-template-columns:1fr}.tool{min-height:245px}main section{padding:45px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"Interactive Physics Lab","url":"https://physicsfiction.org/lab.html","description":"Interactive physics simulations and calculators from Physics Fiction."}
+  </script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/">Physics<span>Fiction</span></a>
+  <button class="toggle" id="toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+    <a href="/">Home</a><a href="/blog.html">Blog</a><a href="/lab.html" aria-current="page">Physics Lab</a><a href="/about.html">About</a>
+  </nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="eyebrow">Physics Fiction · Interactive learning</div>
+    <h1>Don't just read physics.<br><span>Experiment with it.</span></h1>
+    <p>Welcome to the Physics Lab. Use interactive tools to change variables, explore relationships and build an intuition for how physics works. Choose an experiment below to get started.</p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="section-head"><h2>Available experiments</h2><p>Start with these interactive tools. Each one lets you explore a physics concept by changing values and observing what happens.</p></div>
+    <div class="tools">
+      <a class="tool" href="/projectile-motion-simulator.html">
+        <span class="icon" aria-hidden="true">🎯</span><h3>Projectile Motion Simulator</h3>
+        <p>Launch an object and explore its trajectory. Change the initial speed, launch angle and gravitational acceleration to see how the path, range and flight time respond.</p>
+        <span class="tool-foot"><span class="type">Simulation</span><span>Open simulator →</span></span>
+      </a>
+      <a class="tool" href="/simple_pendulum_physics_lab.html">
+        <span class="icon" aria-hidden="true">⏱️</span><h3>Simple Pendulum Lab</h3>
+        <p>Explore periodic motion and investigate how pendulum length and gravitational acceleration affect its time period.</p>
+        <span class="tool-foot"><span class="type">Virtual experiment</span><span>Open lab →</span></span>
+      </a>
+      <a class="tool" href="/hookes-law-calculator.html">
+        <span class="icon" aria-hidden="true">🌀</span><h3>Hooke's Law Calculator</h3>
+        <p>Calculate the force, spring constant or extension using Hooke's law, and understand the relationship between them.</p>
+        <span class="tool-foot"><span class="type">Calculator</span><span>Open calculator →</span></span>
+      </a>
+    </div>
+    <div class="note"><strong>Learning tip:</strong> Before changing a value, predict what will happen. Run the experiment, compare the result with your prediction, and try to explain why.</div>
+  </div></section>
+  <section class="how"><div class="wrap">
+    <div class="section-head"><h2>How to use the Physics Lab</h2><p>Make every simulation a small experiment instead of just watching an animation.</p></div>
+    <div class="steps">
+      <div class="step"><b>Explore the controls</b><p>Read the labels and identify which physical quantity each control changes.</p></div>
+      <div class="step"><b>Change one variable</b><p>Keep the other values fixed so you can see the effect of a single change.</p></div>
+      <div class="step"><b>Observe and explain</b><p>Compare the results with your prediction and connect them to the physics concept.</p></div>
+    </div>
+  </div></section>
+  <section class="more"><div class="wrap">
+    <h2>Want to understand the theory first?</h2>
+    <p>Read a simple explanation, learn the important formulas and then return to the lab to test what you have learned.</p>
+    <a class="btn" href="/blog.html">Explore physics articles →</a>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Physics Fiction · Learn physics by exploring.</span><span><a href="/">Home</a> · <a href="/blog.html">Blog</a> · <a href="/about.html">About</a></span></div></footer>
+<script>
+  const toggle=document.getElementById('toggle');
+  const links=document.getElementById('navlinks');
+  toggle.addEventListener('click',()=>{
+    const open=links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    toggle.textContent=open?'✕':'☰';
+  });
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Open navigation');
+    toggle.textContent='☰';
+  }));
+</script>
+</body>
+</html>
