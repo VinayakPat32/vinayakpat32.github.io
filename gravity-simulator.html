@@ -44,7 +44,7 @@ main{padding:30px 0 60px}.sim-layout{display:grid;grid-template-columns:minmax(0
 <h2 class="panel-title">Experiment controls</h2><p class="sub">Change a value and observe the system.</p>
 <div class="control"><div class="control-top"><label for="massA">Mass of body A</label><output class="value" id="massAOut"></output></div><input id="massA" type="range" min="0.5" max="20" step="0.1" value="5.97"><div class="range-labels"><span>0.5 × 10²⁴ kg</span><span>20 × 10²⁴ kg</span></div></div>
 <div class="control"><div class="control-top"><label for="massB">Mass of body B</label><output class="value" id="massBOut"></output></div><input id="massB" type="range" min="0.1" max="10" step="0.1" value="0.0735"><div class="range-labels"><span>0.1 × 10²⁴ kg</span><span>10 × 10²⁴ kg</span></div></div>
-<div class="control"><div class="control-top"><label for="distance">Initial separation</label><output class="value" id="distanceOut"></output></div><input id="distance" type="range" min="100" max="1000" step="1" value="384"><div class="range-labels"><span>100 million km? no</span><span>1,000 million m</span></div></div>
+<div class="control"><div class="control-top"><label for="distance">Initial separation</label><output class="value" id="distanceOut"></output></div><input id="distance" type="range" min="100" max="1000" step="1" value="384"><div class="range-labels"><span>100 million m</span><span>1,000 million m</span></div></div>
 <div class="control"><div class="control-top"><label for="velocity">Initial relative speed</label><output class="value" id="velocityOut"></output></div><input id="velocity" type="range" min="100" max="3000" step="1" value="1022"><div class="range-labels"><span>100 m/s</span><span>3,000 m/s</span></div></div>
 <div class="control"><div class="control-top"><label for="speed">Simulation speed</label><output class="value" id="speedOut">1×</output></div><input id="speed" type="range" min="1" max="10" step="1" value="1"><div class="range-labels"><span>Slow</span><span>Fast</span></div></div>
 <div class="presets"><button type="button" id="circularBtn">Circular orbit</button><button type="button" id="escapeBtn">Escape speed</button><button type="button" id="slowBtn">Low speed</button></div>
@@ -143,7 +143,7 @@ function updateMetrics(){
 }
 function animate(now){
  if(!last)last=now;const elapsed=Math.min((now-last)/1000,.05);last=now;
- if(playing&&state){accumulator+=elapsed*values().rate;const maxSteps=12;let n=0;while(accumulator>=DT/60&&n<maxSteps){step();accumulator-=DT/60;n++;}
+ if(playing&&state){accumulator+=elapsed*3600*values().rate;const maxSteps=12;let n=0;while(accumulator>=DT&&n<maxSteps){step();accumulator-=DT;n++;}
  if(n){const a=point(state.x1,state.y1),b=point(state.x2,state.y2);if(frame++%2===0){trailA.push(a);trailB.push(b);if(trailA.length>1300){trailA.shift();trailB.shift();}}draw();updateMetrics();}}
  requestAnimationFrame(animate);
 }
