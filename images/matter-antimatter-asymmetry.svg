@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Matter and antimatter in the early universe</title><desc id="d">Gold matter particles and blue antimatter particles meet and annihilate, while a small matter excess remains against a cosmic galaxy background.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#203b61"/><stop offset="1" stop-color="#07111f"/></radialGradient>
+ <radialGradient id="gold"><stop stop-color="#fff4bf"/><stop offset=".55" stop-color="#f7b94c"/><stop offset="1" stop-color="#e77b27"/></radialGradient>
+ <radialGradient id="blue"><stop stop-color="#d8ffff"/><stop offset=".55" stop-color="#58d9ef"/><stop offset="1" stop-color="#1676b5"/></radialGradient>
+ <radialGradient id="galaxy"><stop stop-color="#fff3c4"/><stop offset=".2" stop-color="#f6b45f"/><stop offset=".65" stop-color="#a56ad6" stop-opacity=".65"/><stop offset="1" stop-color="#3b8dbd" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<g fill="#d9edff" opacity=".75"><circle cx="72" cy="80" r="2"/><circle cx="190" cy="190" r="2"/><circle cx="330" cy="70" r="1.5"/><circle cx="480" cy="150" r="2"/><circle cx="640" cy="55" r="1.5"/><circle cx="790" cy="180" r="2"/><circle cx="1010" cy="80" r="2"/><circle cx="1120" cy="260" r="1.5"/><circle cx="900" cy="540" r="2"/><circle cx="690" cy="590" r="1.5"/><circle cx="260" cy="530" r="2"/><circle cx="90" cy="420" r="1.5"/></g>
+<ellipse cx="930" cy="250" rx="290" ry="190" fill="url(#galaxy)" opacity=".8"/>
+<g transform="translate(930 250)" fill="none" stroke-linecap="round" opacity=".65">
+ <path d="M-260 10 C-160 -190 130 -180 260 -15 C110 130 -90 170 -260 10" stroke="#6ec9ed" stroke-width="12"/>
+ <path d="M-220 40 C-90 -120 140 -100 220 0 C80 110 -90 130 -220 40" stroke="#d58ce9" stroke-width="7"/>
+ <path d="M-170 -20 C-40 -95 90 -60 170 20" stroke="#f5c67c" stroke-width="5"/>
+</g>
+<g stroke="#a7e8ff" stroke-width="2" opacity=".45"><path d="M70 450 L520 330 L830 370"/><path d="M80 500 L500 400 L800 420"/></g>
+<g filter="url(#glow)">
+ <g fill="url(#gold)" stroke="#ffe4a0" stroke-width="2"><circle cx="110" cy="450" r="24"/><circle cx="280" cy="370" r="18"/><circle cx="450" cy="440" r="14"/><circle cx="610" cy="330" r="12"/><circle cx="760" cy="390" r="10"/></g>
+ <g fill="url(#blue)" stroke="#b9f7ff" stroke-width="2"><circle cx="170" cy="450" r="24"/><circle cx="330" cy="370" r="18"/><circle cx="500" cy="440" r="14"/><circle cx="655" cy="330" r="12"/></g>
+ <g fill="none" stroke="#fff2b9" stroke-width="4"><path d="M135 450l24 0"/><path d="M299 370l20 0"/><path d="M464 440l24 0"/><path d="M622 330l22 0"/></g>
+ <g fill="#fff4cf"><circle cx="145" cy="450" r="4"/><circle cx="310" cy="370" r="3"/><circle cx="480" cy="440" r="3"/><circle cx="635" cy="330" r="3"/></g>
+</g>
+<g font-family="Arial,sans-serif" font-size="25" font-weight="700"><text x="70" y="590" fill="#f4c66a">MATTER</text><text x="245" y="590" fill="#69d9e8">ANTIMATTER</text><text x="850" y="610" fill="#e9f2ff">A tiny matter excess remains</text></g>
+</svg>
