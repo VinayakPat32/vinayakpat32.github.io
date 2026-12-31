@@ -18,7 +18,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .pf-site-header{position:relative;z-index:1000;background:#071426;border-bottom:1px solid rgba(148,190,220,.18);color:#f2f7fc;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .pf-site-header{display:block!important;position:relative!important;z-index:1000;background:#071426!important;border-bottom:1px solid rgba(148,190,220,.18)!important;color:#f2f7fc!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important}
     .pf-site-header *,.pf-site-footer *{box-sizing:border-box}
     .pf-site-header .pf-nav-wrap{max-width:1180px;margin:0 auto;min-height:72px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .pf-site-header .pf-brand{color:#f4c66a;text-decoration:none;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
@@ -26,7 +26,7 @@
     .pf-site-header .pf-links a{color:#d4e1ed;text-decoration:none;font-size:.95rem;font-weight:600;transition:color .2s}
     .pf-site-header .pf-links a:hover,.pf-site-header .pf-links a:focus-visible{color:#69d9e8}
     .pf-site-header .pf-links a[aria-current=page]{color:#f4c66a}
-    .pf-site-footer{margin-top:56px;background:#071426;border-top:1px solid rgba(148,190,220,.18);color:#aebfd0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .pf-site-footer{display:block!important;margin:56px 0 0!important;padding:0!important;width:100%!important;background:#071426!important;border-top:1px solid rgba(148,190,220,.18)!important;color:#aebfd0!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;box-sizing:border-box!important}
     .pf-site-footer .pf-footer-inner{max-width:1180px;margin:0 auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
     .pf-site-footer .pf-footer-brand{color:#f4c66a;font-weight:750}
     .pf-site-footer .pf-footer-links{display:flex;gap:18px;flex-wrap:wrap}
@@ -37,7 +37,7 @@
   document.head.appendChild(style);
 
   // Remove page-specific variants so every page receives the same site shell.
-  document.querySelectorAll("body > header, body > footer, body > nav").forEach((node) => node.remove());
+  document.querySelectorAll("body header:not(.pf-site-header), body footer:not(.pf-site-footer), body > nav").forEach((node) => node.remove());
 
   const current = location.pathname.replace(/\/$/, "") || "/";
   const links = [
