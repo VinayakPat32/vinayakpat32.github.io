@@ -18,7 +18,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .pf-site-header{display:block!important;position:relative!important;z-index:1000;background:#071426!important;border-bottom:1px solid rgba(148,190,220,.18)!important;color:#f2f7fc!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important}
+    .pf-site-header{display:block!important;position:sticky!important;top:0!important;z-index:10000;background:#071426!important;border-bottom:1px solid rgba(148,190,220,.18)!important;color:#f2f7fc!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important}
     .pf-site-header *,.pf-site-footer *{box-sizing:border-box}
     .pf-site-header .pf-nav-wrap{max-width:1180px;margin:0 auto;min-height:72px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .pf-site-header .pf-brand{color:#f4c66a;text-decoration:none;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
