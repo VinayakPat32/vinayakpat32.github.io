@@ -80,12 +80,13 @@
     ["/", "Home"],
     ["/blog.html", "Blog"],
     ["/lab.html", "Physics Lab"],
-    ["/about.html", "About"]
+    ["/about.html", "About"],
+    ["https://youtube.com/@physicsfiction2464?si=EYuWR6_1v2WyHz4R", "YouTube"]
   ];
   const header = document.createElement("header");
   header.className = "pf-site-header";
   header.innerHTML = '<div class="pf-nav-wrap"><a class="pf-brand" href="/">Physics Fiction</a><nav class="pf-links" aria-label="Main navigation">' +
-    links.map(([href, label]) => '<a href="' + href + '"' + (current === href ? ' aria-current="page"' : "") + ">" + label + "</a>").join("") +
+    links.map(([href, label]) => '<a href="' + href + '"' + (href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : (current === href ? ' aria-current="page"' : "")) + ">" + label + "</a>").join("") +
     '<button class="pf-search-toggle" type="button" aria-expanded="false" aria-controls="pf-search-panel">Search</button></nav></div>' +
     '<section class="pf-search-panel" id="pf-search-panel" hidden><form class="pf-search-form" role="search"><input class="pf-search-input" type="search" placeholder="Search physics articles and topics..." aria-label="Search Physics Fiction" autocomplete="off"><button class="pf-search-toggle" type="submit">Find</button></form><div class="pf-search-results" aria-live="polite" hidden></div></section>';
   document.body.insertBefore(header, document.body.firstChild);
@@ -178,6 +179,6 @@
 
   const footer = document.createElement("footer");
   footer.className = "pf-site-footer";
-  footer.innerHTML = '<div class="pf-footer-inner"><div><div class="pf-footer-brand">Physics Fiction</div><div>Learn Physics · Experiment · Explore the Universe</div></div><nav class="pf-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/lab.html">Physics Lab</a><a href="/about.html">About</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/contact.html">Contact</a><a href="/terms-disclaimer.html">Terms &amp; Disclaimer</a></nav><div>© ' + new Date().getFullYear() + ' Physics Fiction</div></div>';
+  footer.innerHTML = '<div class="pf-footer-inner"><div><div class="pf-footer-brand">Physics Fiction</div><div>Learn Physics · Experiment · Explore the Universe</div></div><nav class="pf-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/lab.html">Physics Lab</a><a href="/about.html">About</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/contact.html">Contact</a><a href="/terms-disclaimer.html">Terms &amp; Disclaimer</a><a href="https://youtube.com/@physicsfiction2464?si=EYuWR6_1v2WyHz4R" target="_blank" rel="noopener noreferrer">YouTube</a></nav><div>© ' + new Date().getFullYear() + ' Physics Fiction</div></div>';
   document.body.appendChild(footer);
 })();
