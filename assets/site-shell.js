@@ -1,6 +1,24 @@
 (() => {
   const GA_ID = "G-01LZGJX8DS";
 
+  const CLARITY_ID = "zjtfxdwa7v";
+
+  // Add Microsoft Clarity on every page using the shared shell.
+  // Pages that already load this project (such as the homepage) are left unchanged.
+  const clarityAlreadyPresent = Array.from(document.scripts).some((script) =>
+    script.src.includes("clarity.ms/tag/" + CLARITY_ID)
+  );
+  if (!clarityAlreadyPresent) {
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    const clarityScript = document.createElement("script");
+    clarityScript.async = true;
+    clarityScript.src = "https://www.clarity.ms/tag/" + CLARITY_ID;
+    document.head.appendChild(clarityScript);
+  }
+
+
   // Add GA4 only on pages that do not already load this property.
   const gaAlreadyPresent = Array.from(document.scripts).some((script) =>
     script.src.includes("googletagmanager.com/gtag/js?id=" + GA_ID)
