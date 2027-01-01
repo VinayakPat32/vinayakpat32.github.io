@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projectile Master | Interactive Projectile Motion Game - Physics Fiction</title>
+<meta name="description" content="Play Projectile Master, a free physics game. Adjust launch angle and speed, hit targets and learn projectile motion through interactive challenges.">
+<link rel="canonical" href="https://physicsfiction.org/projectile-master.html">
+<meta name="theme-color" content="#080d19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projectile Master | Physics Fiction">
+<meta property="og:description" content="Can you hit every target? Learn projectile motion by playing this interactive physics game.">
+<meta property="og:url" content="https://physicsfiction.org/projectile-master.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6733799589820756" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#080d19;--panel:#111d31;--panel2:#172640;--line:rgba(180,204,238,.15);--text:#f4f7fc;--muted:#a8b5c9;--gold:#f2c15d;--cyan:#65d8ed;--green:#78e0a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "DM Sans",sans-serif}a{color:var(--cyan)}.wrap{width:min(1120px,calc(100% - 34px));margin:auto}.intro{padding:48px 0 25px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}.intro h1{font:700 clamp(34px,5vw,52px)/1.1 "Space Grotesk",sans-serif;margin:10px 0}.intro p{color:var(--muted);max-width:720px;margin:0}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start;padding-bottom:42px}.play-area,.panel,.learn{background:var(--panel);border:1px solid var(--line);border-radius:15px}.play-area{padding:12px}.canvas-wrap{position:relative;width:100%;overflow:hidden;border-radius:10px;background:#0b172a}.canvas-wrap canvas{display:block;width:100%;height:auto;touch-action:pan-y}.hud{display:flex;justify-content:space-between;gap:12px;padding:11px 4px 2px;color:var(--muted);font-size:12px}.hud strong{color:var(--gold)}.panel{padding:20px}.panel h2{font:600 20px "Space Grotesk",sans-serif;margin:0 0 15px}.level-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.level-row strong{color:var(--gold)}.control{margin:17px 0}.control label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}.control input{width:100%;accent-color:var(--gold);margin-top:10px}.hint{color:var(--muted);font-size:12px;margin:6px 0 0}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.btn{border:0;border-radius:8px;padding:11px 12px;font:700 13px "DM Sans",sans-serif;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--gold);color:#142033}.secondary{background:#263955;color:var(--text)}.full{grid-column:1/-1}.message{min-height:58px;padding:12px;margin-top:15px;border-radius:9px;background:rgba(101,216,237,.08);border:1px solid rgba(101,216,237,.16);font-size:13px}.message.good{background:rgba(120,224,163,.09);border-color:rgba(120,224,163,.28)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{padding:9px 6px;text-align:center;background:var(--panel2);border-radius:8px}.stat b{display:block;color:var(--gold);font:600 18px "Space Grotesk",sans-serif}.stat span{font-size:10px;color:var(--muted)}.learn{padding:22px;margin:0 0 48px}.learn h2{font:600 22px "Space Grotesk",sans-serif;margin:0 0 8px}.learn p{color:var(--muted);margin:7px 0;font-size:14px}.formula{padding:12px 15px;margin:14px 0;background:#0b1424;border-radius:9px;text-align:center;color:var(--gold);font:600 18px "Space Grotesk",sans-serif}.fine{font-size:12px!important}.footer-link{padding-bottom:40px;color:var(--muted);font-size:13px}
+@media(max-width:850px){.game-layout{grid-template-columns:1fr}.panel{order:-1}.panel .controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.buttons{margin-top:10px}}@media(max-width:520px){.intro{padding-top:34px}.panel .controls-grid{grid-template-columns:1fr}.hud{font-size:11px}.stats{gap:5px}.stat b{font-size:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Projectile Master","url":"https://physicsfiction.org/projectile-master.html","genre":"Educational physics game","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","description":"An interactive game that teaches projectile motion through target challenges."}</script>
+</head>
+<body>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">Physics Fiction · Physics Games</div><h1>Projectile Master</h1><p>Set your launch angle and speed, then fire! Hit the target using the physics of projectile motion. Each level changes the target distance, so think before every launch.</p></section>
+<section class="game-layout" aria-label="Projectile Master game">
+<div class="play-area">
+<div class="canvas-wrap"><canvas id="gameCanvas" width="900" height="500" aria-label="Projectile motion game field showing a cannon, projectile trajectory and target"></canvas></div>
+<div class="hud"><span>MISSION <strong id="missionLabel">01 / 05</strong></span><span>GRAVITY <strong>9.81 m/s²</strong></span><span>WIND <strong>OFF</strong></span></div>
+</div>
+<aside class="panel">
+<div class="level-row"><h2>Launch controls</h2><strong id="levelName">Warm-up</strong></div>
+<div class="controls-grid">
+<div class="control"><label for="angle">Launch angle <output id="angleOut">45°</output></label><input id="angle" type="range" min="10" max="80" value="45"><p class="hint">Change the direction of launch.</p></div>
+<div class="control"><label for="speed">Initial speed <output id="speedOut">30 m/s</output></label><input id="speed" type="range" min="10" max="60" value="30"><p class="hint">Higher speed generally increases range.</p></div>
+</div>
+<div class="buttons"><button class="btn primary" id="fire">🚀 Fire!</button><button class="btn secondary" id="reset">Reset shot</button><button class="btn secondary full" id="next" disabled>Next level →</button></div>
+<div class="message" id="message" role="status" aria-live="polite">Aim for the target. Adjust the angle and speed, then press Fire!</div>
+<div class="stats"><div class="stat"><b id="rangeStat">—</b><span>Range (m)</span></div><div class="stat"><b id="timeStat">—</b><span>Flight time (s)</span></div><div class="stat"><b id="heightStat">—</b><span>Max height (m)</span></div></div>
+<p class="hint" id="attempts">Attempts: 0 · Targets hit: 0</p>
+</aside>
+</section>
+<section class="learn"><h2>The physics behind the game</h2><p>A projectile follows a curved path because its horizontal motion continues at nearly constant velocity while gravity accelerates it downward. The game assumes a level launch and landing surface, constant gravitational acceleration and no air resistance.</p><div class="formula">R = (v² sin 2θ) / g</div><p><strong>R</strong> is horizontal range, <strong>v</strong> is initial speed, <strong>θ</strong> is launch angle and <strong>g</strong> is gravitational acceleration. For a fixed launch speed on level ground, the ideal range is greatest at 45°.</p><p class="fine">This is an idealised model. Real projectiles are also affected by air resistance, wind, spin and other factors.</p></section>
+<div class="footer-link">Want to study the equations? Explore the <a href="/projectile-motion-formula-class-11.html">Projectile Motion Formula guide</a> or visit the <a href="/lab.html">Interactive Physics Lab</a>.</div>
+</main>
+<script>
+(() => {
+const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
+const angle=document.getElementById('angle'),speed=document.getElementById('speed');
+const angleOut=document.getElementById('angleOut'),speedOut=document.getElementById('speedOut');
+const message=document.getElementById('message'),fireBtn=document.getElementById('fire'),resetBtn=document.getElementById('reset'),nextBtn=document.getElementById('next');
+const levels=[{name:'Warm-up',target:55,tolerance:4},{name:'Find the arc',target:82,tolerance:4},{name:'Long shot',target:115,tolerance:5},{name:'Precision test',target:70,tolerance:2.5},{name:'Master shot',target:145,tolerance:4}];
+const g=9.81,scale=4.7,origin={x:76,y:414};let level=0,attempts=0,hits=0,projectile=null,animation=null,won=false;
+function values(){return {a:Number(angle.value),v:Number(speed.value)}}
+function updateLabels(){angleOut.textContent=angle.value+'°';speedOut.textContent=speed.value+' m/s';draw()}
+function metrics(){const {a,v}=values(),r=a*Math.PI/180,range=v*v*Math.sin(2*r)/g,time=2*v*Math.sin(r)/g,height=(v*Math.sin(r))**2/(2*g);return {range,time,height}}
+function worldX(m){return origin.x+m*scale}
+function draw(){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#102846');sky.addColorStop(1,'#132039');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<55;i++){const x=(i*173+41)%w,y=(i*79+23)%300;ctx.fillStyle='rgba(220,235,255,.35)';ctx.fillRect(x,y,2,2)}
+ ctx.fillStyle='#263b43';ctx.fillRect(0,origin.y,w,h-origin.y);ctx.fillStyle='#3e6757';ctx.fillRect(0,origin.y,w,8);
+ ctx.strokeStyle='rgba(190,211,234,.12)';ctx.lineWidth=1;
+ for(let m=0;m<=160;m+=10){let x=worldX(m);if(x>w)break;ctx.beginPath();ctx.moveTo(x,origin.y);ctx.lineTo(x,origin.y+9);ctx.stroke();ctx.fillStyle='#a8b5c9';ctx.font='12px DM Sans';ctx.fillText(m+'m',x-10,origin.y+27)}
+ const target=levels[level],tx=worldX(target.target);ctx.fillStyle='rgba(242,193,93,.16)';ctx.beginPath();ctx.arc(tx,origin.y-14,22,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f2c15d';ctx.beginPath();ctx.arc(tx,origin.y-14,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#142033';ctx.beginPath();ctx.arc(tx,origin.y-14,4,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d9e4f2';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(tx,origin.y-3);ctx.lineTo(tx,origin.y-65);ctx.stroke();ctx.fillStyle='#f2c15d';ctx.beginPath();ctx.moveTo(tx,origin.y-65);ctx.lineTo(tx+30,origin.y-55);ctx.lineTo(tx,origin.y-45);ctx.fill();
+ const {a,v}=values(),rad=a*Math.PI/180,range=v*v*Math.sin(2*rad)/g;
+ ctx.strokeStyle='rgba(101,216,237,.75)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();
+ for(let t=0;t<=2*v*Math.sin(rad)/g;t+=.04){let x=origin.x+v*Math.cos(rad)*t*scale,y=origin.y-v*Math.sin(rad)*t*scale+.5*g*t*t*scale;if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);if(x>w)break}
+ ctx.stroke();ctx.setLineDash([]);
+ // cannon
+ ctx.save();ctx.translate(origin.x,origin.y);ctx.rotate(-rad);ctx.fillStyle='#d8e3ef';ctx.fillRect(-5,-13,48,18);ctx.restore();ctx.fillStyle='#f2c15d';ctx.beginPath();ctx.arc(origin.x,origin.y-2,18,0,Math.PI*2);ctx.fill();
+ if(projectile){const x=origin.x+projectile.x*scale,y=origin.y-projectile.y*scale;ctx.fillStyle='#65d8ed';ctx.shadowColor='#65d8ed';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+ ctx.fillStyle='rgba(244,247,252,.8)';ctx.font='bold 15px Space Grotesk';ctx.fillText('TARGET '+(level+1),Math.min(w-120,tx-40),origin.y-83);
+}
+function showStats(){const m=metrics();document.getElementById('rangeStat').textContent=m.range.toFixed(1);document.getElementById('timeStat').textContent=m.time.toFixed(2);document.getElementById('heightStat').textContent=m.height.toFixed(1)}
+function updateStatus(){document.getElementById('missionLabel').textContent=String(level+1).padStart(2,'0')+' / 05';document.getElementById('levelName').textContent=levels[level].name;document.getElementById('attempts').textContent='Attempts: '+attempts+' · Targets hit: '+hits;nextBtn.disabled=!won;draw();showStats()}
+function finish(){if(!projectile)return;cancelAnimationFrame(animation);const landing=projectile.x,delta=Math.abs(landing-levels[level].target);projectile.y=0;draw();if(delta<=levels[level].tolerance){won=true;hits++;message.className='message good';message.textContent='🎯 Target hit! Your predicted range was '+metrics().range.toFixed(1)+' m. Great use of projectile motion.';nextBtn.disabled=false}else{message.className='message';message.textContent='Missed by '+delta.toFixed(1)+' m. Your projectile landed at '+landing.toFixed(1)+' m. Adjust the angle or speed and try again.'}updateStatus()}
+function launch(){if(projectile)return;attempts++;won=false;nextBtn.disabled=true;message.className='message';message.textContent='Projectile launched…';const {a,v}=values(),rad=a*Math.PI/180;projectile={x:0,y:0,t:0,vx:v*Math.cos(rad),vy:v*Math.sin(rad)};const dt=.035;function step(){projectile.t+=dt;projectile.x=projectile.vx*projectile.t;projectile.y=projectile.vy*projectile.t-.5*g*projectile.t*projectile.t;if(projectile.y<=0&&projectile.t>0.08){finish();return}draw();animation=requestAnimationFrame(step)}step();updateStatus()}
+function reset(){if(animation)cancelAnimationFrame(animation);projectile=null;won=false;message.className='message';message.textContent='Ready. Adjust your launch settings and fire again.';nextBtn.disabled=true;updateStatus()}
+fireBtn.addEventListener('click',launch);resetBtn.addEventListener('click',reset);
+nextBtn.addEventListener('click',()=>{if(!won)return;if(level<levels.length-1){level++;reset();message.textContent='New target! Estimate the angle and speed needed to reach '+levels[level].target+' m.'}else{message.className='message good';message.textContent='🏆 You completed all five levels! You are a Projectile Master. Reset the page to play again.';nextBtn.disabled=true;fireBtn.disabled=true}});
+angle.addEventListener('input',updateLabels);speed.addEventListener('input',updateLabels);
+updateLabels();updateStatus();
+})();
+</script>
+<script src="/assets/site-shell.js"></script>
+</body>
+</html>
