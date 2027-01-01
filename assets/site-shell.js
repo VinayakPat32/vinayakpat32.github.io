@@ -178,6 +178,6 @@
 
   const footer = document.createElement("footer");
   footer.className = "pf-site-footer";
-  footer.innerHTML = '<div class="pf-footer-inner"><div><div class="pf-footer-brand">Physics Fiction</div><div>Learn Physics · Experiment · Explore the Universe</div></div><nav class="pf-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/lab.html">Physics Lab</a><a href="/about.html">About</a><a href="/privacy-policy.html">Privacy Policy</a></nav><div>© ' + new Date().getFullYear() + ' Physics Fiction</div></div>';
+  footer.innerHTML = '<div class="pf-footer-inner"><div><div class="pf-footer-brand">Physics Fiction</div><div>Learn Physics · Experiment · Explore the Universe</div></div><nav class="pf-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/lab.html">Physics Lab</a><a href="/about.html">About</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/contact.html">Contact</a></nav><div>© ' + new Date().getFullYear() + ' Physics Fiction</div></div>';
   document.body.appendChild(footer);
 })();
