@@ -37,7 +37,11 @@
   document.head.appendChild(style);
 
   // Remove page-specific variants so every page receives the same site shell.
-  document.querySelectorAll("body header:not(.pf-site-header), body footer:not(.pf-site-footer), body > nav").forEach((node) => node.remove());
+  document.querySelectorAll("body header:not(.pf-site-header), body footer:not(.pf-site-footer), body > nav").forEach((node) => {
+    // Keep content headers because they may contain the page H1.
+    if (node.matches("header") && node.querySelector("h1")) return;
+    node.remove();
+  });
 
   const current = location.pathname.replace(/\/$/, "") || "/";
   const links = [
