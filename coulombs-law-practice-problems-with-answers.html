@@ -133,6 +133,7 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 <h2 id="easy">Level 1: Easy Coulomb's Law Numericals</h2>
 <section class="problem">
 <h3>Problem 1: Force between two point charges</h3>
+<p class="note"><strong>Real-life connection:</strong> When you rub a balloon on dry hair, charge can build up on the balloon and hair. Their attraction is electrostatic. This problem uses two ideal point charges to practise calculating that force; a real balloon has charge spread over its surface.</p>
 <p><strong>Question:</strong> Two point charges +4 μC and −6 μC are separated by 30 cm in vacuum. Find the magnitude and nature of the force.</p>
 <p class="given"><strong>Given:</strong> q₁ = 4 × 10⁻⁶ C, |q₂| = 6 × 10⁻⁶ C, r = 0.30 m.</p>
 <ol class="steps"><li>Use F = k|q₁q₂|/r².</li><li>F = (9 × 10⁹)(4 × 10⁻⁶)(6 × 10⁻⁶)/(0.30)².</li><li>F = 0.216/0.09 = 2.4 N.</li></ol>
@@ -140,12 +141,14 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 </section>
 <section class="problem">
 <h3>Problem 2: What happens when the distance doubles?</h3>
+<p class="note"><strong>Real-life connection:</strong> Two similarly charged balloons repel each other. If you move them farther apart, the repulsive force weakens rapidly. The inverse-square rule explains why doubling their separation makes the idealized force one-quarter as large.</p>
 <p><strong>Question:</strong> Two charges exert a force of 18 N. If their separation is doubled and the charges remain unchanged, find the new force.</p>
 <ol class="steps"><li>Coulomb's law gives F ∝ 1/r².</li><li>When the distance becomes 2r, the force becomes F/2².</li><li>Fnew = 18/4 = 4.5 N.</li></ol>
 <div class="answer"><strong>Answer: 4.5 N.</strong> Doubling the separation reduces the force to one-fourth.</div>
 </section>
 <section class="problem">
 <h3>Problem 3: Force between a proton and an electron</h3>
+<p class="note"><strong>Real-life connection:</strong> Atoms contain negatively charged electrons attracted to positively charged nuclei. This calculation estimates the electric attraction at an atomic-scale separation. It is an electrostatic model; the full behaviour of electrons in atoms is described by quantum mechanics.</p>
 <p><strong>Question:</strong> Estimate the electrostatic force between a proton and an electron separated by 5 × 10⁻¹¹ m. Take the magnitude of each charge as 1.6 × 10⁻¹⁹ C.</p>
 <ol class="steps"><li>F = k|q₁q₂|/r².</li><li>F = (9 × 10⁹)(1.6 × 10⁻¹⁹)²/(5 × 10⁻¹¹)².</li><li>F = (9 × 10⁹)(2.56 × 10⁻³⁸)/(2.5 × 10⁻²¹).</li><li>F = 9.216 × 10⁻⁸ N.</li></ol>
 <div class="answer"><strong>Answer: approximately 9.2 × 10⁻⁸ N, attractive.</strong> The given separation is close to the scale of the Bohr radius.</div>
@@ -153,6 +156,7 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 <h2 id="moderate">Level 2: Moderate Numericals and Superposition</h2>
 <section class="problem">
 <h3>Problem 4: Net force on a charge due to two others on a line</h3>
+<p class="note"><strong>Real-life connection:</strong> In electrostatic devices such as inkjet printers, tiny charged ink droplets are influenced by electric fields created by several electrodes. This simplified three-charge model shows how forces from different sources combine, although real printer droplets and electrodes have more complex shapes and fields.</p>
 <p><strong>Question:</strong> q₁ = +2 μC is at x = 0, q₂ = −4 μC at x = 0.30 m, and q₃ = +3 μC at x = 0.60 m. Find the net force on q₂.</p>
 <figure><img src="/images/coulombs-law-superposition.svg" alt="Three collinear charges with the two attractive force vectors acting on the negative middle charge" width="1200" height="560"><figcaption>Both outer positive charges attract the negative middle charge, in opposite directions.</figcaption></figure>
 <ol class="steps"><li>Force due to q₁: F₂₁ = (9 × 10⁹)(2 × 10⁻⁶)(4 × 10⁻⁶)/(0.30)² = 0.8 N to the left.</li><li>Force due to q₃: F₂₃ = (9 × 10⁹)(3 × 10⁻⁶)(4 × 10⁻⁶)/(0.30)² = 1.2 N to the right.</li><li>Take right as positive: Fnet = +1.2 − 0.8 = +0.4 N.</li></ol>
@@ -160,6 +164,7 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 </section>
 <section class="problem">
 <h3>Problem 5: Charges at the corners of a right triangle</h3>
+<p class="note"><strong>Real-life connection:</strong> Charged particles in air-cleaning electrostatic precipitators experience forces from electric fields and nearby charges. The geometry is more complex in an actual machine, but this right-triangle example teaches how to combine perpendicular electrostatic forces using vector components.</p>
 <p><strong>Question:</strong> q₁ = +3 μC is at the origin, q₂ = +3 μC at (0.04 m, 0), and q₃ = −3 μC at (0, 0.03 m). Find the net force on q₁.</p>
 <figure><img src="/images/coulombs-law-vector-components.svg" alt="Right triangle arrangement of three point charges with horizontal and vertical force components on the charge at the origin" width="1200" height="620"><figcaption>The two forces on q₁ are perpendicular, so their magnitudes combine using Pythagoras' theorem.</figcaption></figure>
 <ol class="steps"><li>Force due to q₂: F₁₂ = (9 × 10⁹)(3 × 10⁻⁶)²/(0.04)² = 50.625 N, towards −x (repulsion).</li><li>Force due to q₃: F₁₃ = (9 × 10⁹)(3 × 10⁻⁶)²/(0.03)² = 90 N, towards +y (attraction).</li><li>Magnitude: Fnet = √(50.625² + 90²) ≈ 103.3 N.</li><li>Angle above the −x direction: θ = tan⁻¹(90/50.625) ≈ 60.7°.</li></ol>
@@ -167,6 +172,7 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 </section>
 <section class="problem">
 <h3>Problem 6: Coulomb force in a dielectric medium</h3>
+<p class="note"><strong>Real-life connection:</strong> Insulating materials such as glass, plastic and ceramic are used between charged conductors in capacitors. A dielectric changes the electric interaction compared with vacuum. The calculation here assumes a uniform, ideal dielectric completely fills the space.</p>
 <p><strong>Question:</strong> Two charges exert a force of 40 N in vacuum. What is the force when a uniform medium with relative permittivity K = 5 completely fills the space between them?</p>
 <ol class="steps"><li>For this idealized uniform medium, Fmedium = Fvacuum/K.</li><li>Fmedium = 40/5 = 8 N.</li></ol>
 <div class="answer"><strong>Answer: 8 N.</strong> The force is one-fifth of its value in vacuum.</div>
@@ -174,6 +180,7 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 <h2 id="hard">Level 3: Advanced JEE-Style Numericals</h2>
 <section class="problem">
 <h3>Problem 7: Equilibrium of three charges</h3>
+<p class="note"><strong>Real-life connection:</strong> Electrostatic traps and experimental setups can use electric fields to hold or control charged particles. This three-charge arrangement is an idealized way to understand force balance; it is not a complete design for a stable particle trap.</p>
 <p><strong>Question:</strong> Two charges q₁ = +4 μC and q₂ = +9 μC are 20 cm apart. A third charge q₃ is placed between them so that the net force on each charge is zero. Find the position and value of q₃.</p>
 <figure><img src="/images/coulombs-law-equilibrium.svg" alt="Two positive charges separated by 20 centimetres with a negative charge between them at the equilibrium position" width="1200" height="500"><figcaption>The negative charge must be closer to the smaller positive charge.</figcaption></figure>
 <ol class="steps"><li>Let x be the distance of q₃ from q₁. For q₃ to be in equilibrium, 4/x² = 9/(0.20 − x)².</li><li>Taking positive square roots: 2/x = 3/(0.20 − x), giving x = 0.08 m.</li><li>So q₃ is 8 cm from q₁ and 12 cm from q₂. It must be negative to attract both positive charges.</li><li>For q₁ to be in equilibrium, 4 × 9/(0.20)² = 4 × |q₃|/(0.08)².</li><li>|q₃| = 9(0.08)²/(0.20)² = 1.44 μC.</li></ol>
@@ -181,6 +188,7 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 </section>
 <section class="problem">
 <h3>Problem 8: Compare electrostatic and gravitational forces between two protons</h3>
+<p class="note"><strong>Real-life connection:</strong> Inside an atomic nucleus, positively charged protons repel each other electrically, yet the nucleus can remain bound because the strong nuclear interaction acts at very short distances. This comparison shows why gravity is negligible at the scale of individual protons.</p>
 <p><strong>Question:</strong> Compare the magnitudes of the electrostatic and gravitational forces between two protons separated by 1 × 10⁻¹⁵ m. Use e = 1.6 × 10⁻¹⁹ C, mp = 1.67 × 10⁻²⁷ kg, k = 9 × 10⁹ and G = 6.67 × 10⁻¹¹ in SI units.</p>
 <ol class="steps"><li>Fe = ke²/r² = (9 × 10⁹)(1.6 × 10⁻¹⁹)²/(10⁻¹⁵)² ≈ 230.4 N.</li><li>Fg = Gmp²/r² = (6.67 × 10⁻¹¹)(1.67 × 10⁻²⁷)²/(10⁻¹⁵)² ≈ 1.86 × 10⁻³⁴ N.</li><li>Fe/Fg ≈ 230.4/(1.86 × 10⁻³⁴) ≈ 1.24 × 10³⁶.</li></ol>
 <div class="answer"><strong>Answer: the electrostatic force is approximately 1.2 × 10³⁶ times stronger.</strong> The electrostatic force between the two protons is repulsive, while gravity is attractive.</div>
@@ -188,17 +196,20 @@ figcaption{font-size:.88rem;color:var(--muted);padding:10px 5px 2px}
 <h2 id="extra">Extra Practice: Try These Yourself</h2>
 <section class="problem">
 <h3>Problem 9: Find an unknown charge</h3>
+<p class="note"><strong>Real-life connection:</strong> Instruments such as electrometers can be used to investigate the amount of electric charge on an object. In a simplified calibration problem, measuring force and separation lets you calculate an unknown charge magnitude. The force direction is needed to determine its sign.</p>
 <p><strong>Question:</strong> A charge of +2 μC experiences a force of 0.40 N due to a second point charge 0.30 m away in vacuum. Find the magnitude of the second charge.</p>
 <p class="small">Pause here and try the calculation before reading the answer.</p>
 <div class="answer"><strong>Solution:</strong> |q₂| = Fr²/(k|q₁|) = (0.40)(0.30)²/[(9 × 10⁹)(2 × 10⁻⁶)] = 2 × 10⁻⁶ C. <strong>Magnitude = 2 μC.</strong> The sign cannot be determined from the force magnitude alone; you also need the force direction.</div>
 </section>
 <section class="problem">
 <h3>Problem 10: Location of zero electric field between two positive charges</h3>
+<p class="note"><strong>Real-life connection:</strong> When two charged objects create electric fields in the same region, there can be a point where their fields cancel. Finding such zero-field locations helps analyse electrostatic layouts and sensor arrangements. The point is not necessarily a place where a test charge is mechanically stable.</p>
 <p><strong>Question:</strong> Two positive charges, +4 μC and +9 μC, are separated by 1.0 m. Find the point between them where the net electric field is zero.</p>
 <div class="answer"><strong>Solution:</strong> Let x be the distance from the +4 μC charge. Set 4/x² = 9/(1 − x)². Taking positive square roots gives 2/x = 3/(1 − x), so 2 − 2x = 3x and x = 0.40 m. <strong>Answer: 0.40 m from the +4 μC charge (0.60 m from the +9 μC charge).</strong></div>
 </section>
 <section class="problem">
 <h3>Problem 11: Quick conceptual check</h3>
+<p class="note"><strong>Real-life connection:</strong> If two similarly charged balloons each acquire more charge while staying the same distance apart, their repulsion increases. In the ideal point-charge model, doubling both charges makes the force four times larger.</p>
 <p><strong>Question:</strong> If both charges are doubled while their separation stays the same, how does the electrostatic force change?</p>
 <div class="answer"><strong>Solution:</strong> F is proportional to q₁q₂. Doubling both charges multiplies the product by 2 × 2 = 4. <strong>Answer: the force becomes four times as large.</strong></div>
 </section>
