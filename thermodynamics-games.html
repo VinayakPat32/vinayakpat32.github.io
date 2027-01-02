@@ -31,9 +31,17 @@ main{padding:32px 0 70px}.intro{color:var(--muted);max-width:800px}.game{backgro
 <p class="intro">These mini-games use simplified classroom models. They are designed to build intuition, not replace a full laboratory experiment. Try each challenge more than once and see whether you can improve your score.</p>
 
 <section class="game" id="heat-game">
-<div class="game-head"><div><h2>1. Heat Flow Challenge</h2><p>Can you predict which way thermal energy will move? Heat flows spontaneously from a higher-temperature object to a lower-temperature object when they are in thermal contact.</p></div><span class="level">Beginner · Heat transfer</span></div>
-<div class="play-area"><p class="prompt" id="heat-question">A hot cup of tea is placed on a cool table. Which way does heat flow?</p><div class="heat-visual"><div class="object"><span class="emoji" id="hot-icon">☕</span><b id="hot-name">Hot tea · 80°C</b></div><div class="arrow">→</div><div class="object"><span class="emoji" id="cold-icon">🧊</span><b id="cold-name">Cool room · 22°C</b></div></div><div class="choices" id="heat-choices"><button class="choice" data-answer="hot">From the hotter object to the colder object</button><button class="choice" data-answer="cold">From the colder object to the hotter object</button><button class="choice" data-answer="none">No heat transfer occurs</button></div><div class="feedback" id="heat-feedback" aria-live="polite">Choose an answer to begin.</div><div class="stats"><span>Score: <strong id="heat-score">0</strong></span><span>Question: <strong id="heat-round">1</strong>/5</span></div><button class="action" id="heat-next" type="button" style="margin-top:12px" disabled>Next question</button></div>
-<div class="concept"><h3>Remember</h3><p>Temperature tells us which way heat transfers spontaneously between objects in thermal contact. Heat is energy in transit, not a substance stored inside an object.</p></div>
+<div class="game-head"><div><h2>1. Heat Transfer Simulator</h2><p>Set the temperatures of two objects, put them in contact and watch heat move. Change the temperatures and see how the direction and rate respond.</p></div><span class="level">Interactive lab · Heat transfer</span></div>
+<div class="play-area">
+<div class="heat-visual"><div class="object"><span class="emoji">🔥</span><b>Object A</b><strong id="temp-a-label">80°C</strong></div><div class="arrow" id="heat-arrow">→</div><div class="object"><span class="emoji">🧊</span><b>Object B</b><strong id="temp-b-label">20°C</strong></div></div>
+<label for="temp-a">Object A temperature: <strong id="temp-a-value">80°C</strong></label><input id="temp-a" type="range" min="-20" max="120" value="80" style="width:100%;accent-color:#f2c15d">
+<label for="temp-b">Object B temperature: <strong id="temp-b-value">20°C</strong></label><input id="temp-b" type="range" min="-20" max="120" value="20" style="width:100%;accent-color:#65d8ed">
+<div class="choices" style="margin-top:16px"><button class="action" id="contact-toggle" type="button">Start heat transfer</button><button class="action" id="heat-reset" type="button">Reset temperatures</button></div>
+<div class="thermo"><span id="heat-progress"></span></div>
+<div class="feedback" id="heat-feedback" aria-live="polite">Move the sliders, then start the simulation. Heat transfers from the hotter object to the colder one.</div>
+<div class="stats"><span>Temperature difference: <strong id="temp-difference">60°C</strong></span><span>Simulation: <strong id="heat-status">Paused</strong></span></div>
+</div>
+<div class="concept"><h3>Experiment</h3><p>Try equal temperatures: there is no net heat transfer. Then make the difference larger. This model uses a simplified equal-mass system and shows temperatures moving toward a shared equilibrium; it is not a detailed material simulation.</p></div>
 </section>
 
 <section class="game" id="phase-game">
@@ -49,40 +57,54 @@ main{padding:32px 0 70px}.intro{color:var(--muted);max-width:800px}.game{backgro
 </section>
 
 <section class="game" id="entropy-game">
-<div class="game-head"><div><h2>3. Entropy Detective</h2><p>Compare two possible arrangements. Which system has more possible microscopic arrangements (microstates) and therefore greater entropy, assuming the same particles and energy constraints?</p></div><span class="level">Intermediate · Entropy</span></div>
-<div class="play-area"><p class="prompt" id="entropy-question">Which arrangement has more possible microstates?</p><div class="entropy-options">
-<button class="entropy-card" data-answer="ordered" type="button"><svg viewBox="0 0 220 130" role="img" aria-label="Particles arranged in a regular grid"><g fill="#65d8ed" stroke="#d7f6ff" stroke-width="1.5"><circle cx="35" cy="30" r="8"/><circle cx="85" cy="30" r="8"/><circle cx="135" cy="30" r="8"/><circle cx="185" cy="30" r="8"/><circle cx="35" cy="75" r="8"/><circle cx="85" cy="75" r="8"/><circle cx="135" cy="75" r="8"/><circle cx="185" cy="75" r="8"/></g></svg><strong>Arrangement A</strong><small>Regular, ordered pattern</small></button>
-<button class="entropy-card" data-answer="spread" type="button"><svg viewBox="0 0 220 130" role="img" aria-label="Particles spread across a container in varied positions"><g fill="#f2c15d" stroke="#fff0c7" stroke-width="1.5"><circle cx="25" cy="22" r="8"/><circle cx="72" cy="48" r="8"/><circle cx="120" cy="20" r="8"/><circle cx="185" cy="42" r="8"/><circle cx="45" cy="100" r="8"/><circle cx="105" cy="85" r="8"/><circle cx="155" cy="110" r="8"/><circle cx="195" cy="85" r="8"/></g></svg><strong>Arrangement B</strong><small>Spread-out, varied pattern</small></button>
-</div><div class="feedback" id="entropy-feedback" aria-live="polite">Choose A or B. Think about how many different arrangements could be made.</div><div class="stats"><span>Correct answers: <strong id="entropy-score">0</strong></span><span>Attempts: <strong id="entropy-attempts">0</strong></span></div><button class="action" id="entropy-next" type="button" style="margin-top:12px">Try another question</button></div>
-<div class="concept"><h3>Remember</h3><p>Entropy is related to the number of accessible microscopic arrangements. The picture is a simplified analogy: the exact entropy depends on the system's allowed microstates, probabilities, energy and constraints. A regular-looking picture alone does not calculate entropy.</p></div>
+<div class="game-head"><div><h2>3. Entropy Particle Lab</h2><p>Move the particles between a compact region and the full container. Watch how many different particle arrangements become possible as the particles spread out.</p></div><span class="level">Interactive lab · Entropy</span></div>
+<div class="play-area">
+<p class="prompt">Change the particle distribution</p>
+<canvas id="entropy-canvas" width="760" height="260" style="display:block;width:100%;height:auto;background:#0b1a2b;border:1px solid #35516c;border-radius:10px" aria-label="Animated particles moving inside a container"></canvas>
+<label for="spread-control">Spread particles: <strong id="spread-value">20%</strong></label><input id="spread-control" type="range" min="0" max="100" value="20" style="width:100%;accent-color:#65d8ed">
+<div class="choices" style="margin-top:14px"><button class="action" id="entropy-shuffle" type="button">Shuffle particles</button><button class="action" id="entropy-release" type="button">Let particles spread</button><button class="action" id="entropy-order" type="button">Gather particles</button></div>
+<div class="readout"><div><small>Container area available</small><strong id="entropy-area">20%</strong></div><div><small>Arrangement freedom</small><strong id="entropy-freedom">Low</strong></div><div><small>Particle count</small><strong>24</strong></div></div>
+<div class="feedback" id="entropy-feedback" aria-live="polite">The particles are confined to a small region. Increase the spread slider or press “Let particles spread”.</div>
+</div>
+<div class="concept"><h3>What does this show?</h3><p>When particles can occupy a larger region, the number of accessible microscopic arrangements generally increases. This is a visual analogy for entropy, not a numerical entropy calculation. Real entropy depends on the full set of accessible microstates and the system's constraints.</p></div>
 </section>
 <p class="footer-note">Keep exploring: change one condition at a time, make a prediction and explain the result in your own words.</p>
 </main>
 <script>
 (function(){
-const heatQuestions=[
-{a:"Hot tea · 80°C",b:"Cool room · 22°C",ai:"☕",bi:"🌬️",q:"A hot cup of tea is placed in a cool room. Which way does heat flow?",correct:"hot",why:"The tea is hotter than the room, so thermal energy transfers from the tea to the cooler surroundings."},
-{a:"Warm hand · 32°C",b:"Ice cube · 0°C",ai:"✋",bi:"🧊",q:"You hold an ice cube. Which way does heat flow?",correct:"hot",why:"Your hand is warmer than the ice. Heat flows from your hand into the ice, helping it melt."},
-{a:"Cool metal · 15°C",b:"Warm water · 60°C",ai:"🥄",bi:"💧",q:"A cool metal spoon is placed in warm water. Which way does heat flow?",correct:"hot",why:"The warm water is hotter than the spoon, so heat flows from the water to the cooler spoon."},
-{a:"Hot pan · 150°C",b:"Cool air · 25°C",ai:"🍳",bi:"💨",q:"A hot pan is left on the kitchen counter. Which way does heat flow?",correct:"hot",why:"The pan is hotter than the surrounding air, so heat transfers from the pan to its surroundings."},
-{a:"Warm soup · 55°C",b:"Cool bowl · 20°C",ai:"🍲",bi:"🥣",q:"Warm soup is poured into a cooler bowl. Which way does heat flow?",correct:"hot",why:"Heat transfers from the warmer soup to the cooler bowl until they move toward thermal equilibrium."}
-];
-let heatIndex=0,heatScore=0,heatAnswered=false;
 const $=id=>document.getElementById(id);
-function showHeat(){const q=heatQuestions[heatIndex];$("heat-question").textContent=q.q;$("hot-name").textContent=q.a;$("cold-name").textContent=q.b;$("hot-icon").textContent=q.ai;$("cold-icon").textContent=q.bi;$("heat-round").textContent=heatIndex+1;$("heat-feedback").className="feedback";$("heat-feedback").textContent="Choose an answer.";heatAnswered=false;$("heat-next").disabled=true;document.querySelectorAll("#heat-choices button").forEach(b=>b.disabled=false)}
-document.querySelectorAll("#heat-choices button").forEach(btn=>btn.addEventListener("click",()=>{if(heatAnswered)return;heatAnswered=true;const q=heatQuestions[heatIndex];const correct=btn.dataset.answer==="hot";if(correct)heatScore++;$("heat-score").textContent=heatScore;$("heat-feedback").className="feedback "+(correct?"good":"bad");$("heat-feedback").textContent=(correct?"Correct! ":"Not quite. ")+q.why;document.querySelectorAll("#heat-choices button").forEach(b=>b.disabled=true);$("heat-next").disabled=false}));
-$("heat-next").addEventListener("click",()=>{if(heatIndex<heatQuestions.length-1){heatIndex++;showHeat()}else{$("heat-feedback").className="feedback good";$("heat-feedback").textContent="Challenge complete! You scored "+heatScore+" out of 5. Reset the page to play again.";$("heat-next").disabled=true}});
-showHeat();
+let a=80,b=20,running=false,tick=null;
+function drawHeat(){
+$("temp-a-label").textContent=Math.round(a)+"°C";$("temp-b-label").textContent=Math.round(b)+"°C";
+$("temp-a-value").textContent=Math.round(a)+"°C";$("temp-b-value").textContent=Math.round(b)+"°C";
+$("temp-a").value=Math.round(a);$("temp-b").value=Math.round(b);
+const d=Math.abs(a-b);$("temp-difference").textContent=Math.round(d)+"°C";
+$("heat-arrow").textContent=a>b?"→":a<b?"←":"↔";
+$("heat-progress").style.width=Math.min(100,d/140*100)+"%";
+if(!running)$("heat-feedback").textContent=d===0?"Both objects are at the same temperature. There is no net heat transfer.":(a>b?"Object A is hotter.":"Object B is hotter.")+" Start the simulation to move both temperatures toward equilibrium.";
+}
+function stop(){running=false;if(tick)clearInterval(tick);tick=null;$("contact-toggle").textContent="Start heat transfer";$("heat-status").textContent="Paused";}
+function step(){const delta=(b-a)*0.035;a+=delta;b-=delta;if(Math.abs(a-b)<0.3){a=b=(a+b)/2;stop();$("heat-feedback").textContent="Thermal equilibrium reached in this simplified model. Both objects now have the same temperature.";}drawHeat();}
+$("temp-a").addEventListener("input",e=>{stop();a=Number(e.target.value);drawHeat()});
+$("temp-b").addEventListener("input",e=>{stop();b=Number(e.target.value);drawHeat()});
+$("contact-toggle").addEventListener("click",()=>{if(running){stop();drawHeat();return}if(Math.abs(a-b)<0.1){$("heat-feedback").textContent="Set different temperatures first; equal temperatures have no net heat flow.";return}running=true;$("contact-toggle").textContent="Pause simulation";$("heat-status").textContent="Running";$("heat-feedback").textContent="Heat is moving from the hotter object to the colder object. Both temperatures are approaching equilibrium.";tick=setInterval(step,120)});
+$("heat-reset").addEventListener("click",()=>{stop();a=80;b=20;drawHeat()});drawHeat();
 
 let energy=0;
 function phaseUpdate(){let temp,state,detail;if(energy<20){temp=-20+energy;state="Ice";detail="The ice is warming. Its temperature is rising."}else if(energy<40){temp=0;state="Melting";detail="Energy is breaking the solid structure. Ice and liquid water coexist at 0°C."}else if(energy<60){temp=(energy-40)*5;state="Liquid water";detail="All the ice has melted. The liquid water is warming."}else if(energy<80){temp=100;state="Boiling";detail="Energy is changing liquid water into vapour. The temperature stays at 100°C in this simplified model."}else{temp=100+(energy-80)*5;state="Steam";detail="After vaporisation, added energy raises the steam temperature."}
 $("phase-temp").textContent=(temp<0?"−":"")+Math.abs(temp)+"°C";$("phase-energy").textContent=energy+" / 100";$("phase-state").textContent=state;$("phase-progress").style.width=energy+"%";$("phase-feedback").textContent=detail;$("add-heat").disabled=energy>=100;if(energy>=100)$("phase-feedback").textContent+=" Experiment complete! Reset to try again."}
 $("add-heat").addEventListener("click",()=>{energy=Math.min(100,energy+5);phaseUpdate()});$("phase-reset").addEventListener("click",()=>{energy=0;$("add-heat").disabled=false;phaseUpdate()});phaseUpdate();
 
-let entropyScore=0,entropyAttempts=0,entropyDone=false;
-function entropyQuestion(){entropyDone=false;$("entropy-feedback").className="feedback";$("entropy-feedback").textContent="Choose A or B. Think about how many different arrangements could be made.";document.querySelectorAll(".entropy-card").forEach(b=>b.disabled=false)}
-document.querySelectorAll(".entropy-card").forEach(btn=>btn.addEventListener("click",()=>{if(entropyDone)return;entropyDone=true;entropyAttempts++;const ok=btn.dataset.answer==="spread";if(ok)entropyScore++;$("entropy-score").textContent=entropyScore;$("entropy-attempts").textContent=entropyAttempts;$("entropy-feedback").className="feedback "+(ok?"good":"bad");$("entropy-feedback").textContent=ok?"Good reasoning. Under the stated simplified comparison, the spread-out arrangement has more possible microscopic arrangements.":"Try again: with the same particles and suitable constraints, a spread-out gas-like arrangement generally has more accessible microstates. Remember that the diagram is only an analogy.";document.querySelectorAll(".entropy-card").forEach(b=>b.disabled=true)}));
-$("entropy-next").addEventListener("click",entropyQuestion);
+const canvas=$("entropy-canvas"),ctx=canvas.getContext("2d");let spread=20;
+const particles=Array.from({length:24},()=>({x:0,y:0,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2}));
+function placeParticles(){particles.forEach(p=>{p.x=canvas.width*(.12+Math.random()*.76);p.y=canvas.height*(.12+Math.random()*.76)});drawParticles()}
+function drawParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle="#52718e";ctx.lineWidth=2;ctx.strokeRect(8,8,canvas.width-16,canvas.height-16);const maxX=canvas.width-24,maxY=canvas.height-24;const regionW=32+(maxX-32)*spread/100;ctx.fillStyle="rgba(101,216,237,.08)";ctx.fillRect(12,12,regionW, maxY);particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle="#65d8ed";ctx.fill();ctx.strokeStyle="#d7f6ff";ctx.stroke()});$("spread-value").textContent=spread+"%";$("entropy-area").textContent=spread+"%";$("entropy-freedom").textContent=spread<30?"Low":spread<70?"Medium":"High";$("entropy-feedback").textContent=spread<30?"Particles are restricted to a small region, so fewer positions are available.":spread<70?"The particles can occupy more space. More microscopic arrangements are now accessible.":"Particles can occupy almost the whole container. The number of possible arrangements is much greater in this simplified picture."}
+function animateSpread(target){const start=spread,steps=30;let n=0;const timer=setInterval(()=>{n++;spread=start+(target-start)*n/steps;const maxX=canvas.width-24,maxY=canvas.height-24,regionW=32+(maxX-32)*spread/100;particles.forEach(p=>{p.x+=p.vx*4;p.y+=p.vy*4;if(p.x<18||p.x>regionW){p.vx*=-1;p.x=Math.max(18,Math.min(regionW,p.x))}if(p.y<18||p.y>maxY){p.vy*=-1;p.y=Math.max(18,Math.min(maxY,p.y))}});drawParticles();if(n>=steps)clearInterval(timer)},35)}
+$("spread-control").addEventListener("input",e=>{spread=Number(e.target.value);drawParticles()});
+$("entropy-shuffle").addEventListener("click",()=>{placeParticles();$("entropy-feedback").textContent="The particles have been rearranged. Try changing the available region to compare how many positions they can occupy."});
+$("entropy-release").addEventListener("click",()=>{$("spread-control").value=100;animateSpread(100)});
+$("entropy-order").addEventListener("click",()=>{$("spread-control").value=10;animateSpread(10)});
+placeParticles();
 })();
 </script>
 <script src="/assets/site-shell.js"></script>
