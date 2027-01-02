@@ -204,7 +204,15 @@
 <p>Battery charging circuits</p>
 </li>
 </ul>
-<h3>2. Voltage Regulation</h3>
+<figure style="max-width:760px;margin:24px auto;padding:16px;background:#172033;border:1px solid #334155;border-radius:12px">
+<svg viewBox="0 0 640 150" role="img" aria-label="Simplified half-wave rectifier circuit with AC source, diode and load resistor" style="width:100%;height:auto">
+<circle cx="70" cy="70" r="28" fill="none" stroke="#38bdf8" stroke-width="3"/>
+<path d="M98 70 H210 M210 48 L250 70 L210 92 Z M250 48 V92 M250 70 H370 M370 48 H460 V92 H370 Z M460 70 H550" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+<text x="70" y="125" fill="#e2e8f0" text-anchor="middle">AC</text><text x="230" y="30" fill="#e2e8f0" text-anchor="middle">Diode</text><text x="415" y="30" fill="#e2e8f0" text-anchor="middle">Load</text>
+</svg>
+<figcaption style="color:#cbd5e1;text-align:center">Half-wave rectifier: one diode passes one half-cycle of AC to produce pulsating DC.</figcaption>
+</figure>
+<p><strong>Simple circuit example:</strong> A half-wave rectifier uses one diode in series with a load. A filter capacitor can be added to smooth the pulsating DC output.</p><h3>2. Voltage Regulation</h3>
 <p>Another important application of semiconductor diodes is voltage regulation.</p>
 <p>A Zener diode is specially designed to operate in the reverse breakdown region. When connected correctly, it maintains an almost constant voltage across its terminals over a range of current values.</p>
 <p>For example, a 5.1V Zener diode can help maintain a voltage of approximately 5.1 volts across a suitable circuit.</p>
@@ -224,7 +232,16 @@
 <p>Small voltage regulation circuits</p>
 </li>
 </ul>
-<h3>3. Signal Detection and Demodulation</h3>
+<figure style="max-width:760px;margin:24px auto;padding:16px;background:#172033;border:1px solid #334155;border-radius:12px">
+<svg viewBox="0 0 640 150" role="img" aria-label="Zener diode voltage reference with a series resistor" style="width:100%;height:auto">
+<path d="M70 70 H180 V30 H520 V70 M180 70 V120 H520 V70" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+<rect x="250" y="15" width="95" height="30" fill="none" stroke="#38bdf8" stroke-width="3"/>
+<path d="M520 70 V90 M500 90 L520 105 L540 90 M500 105 L540 105" fill="none" stroke="#fbbf24" stroke-width="3"/>
+<text x="297" y="12" fill="#e2e8f0" text-anchor="middle">Resistor</text><text x="570" y="108" fill="#e2e8f0">Zener</text><text x="70" y="55" fill="#e2e8f0" text-anchor="middle">DC</text>
+</svg>
+<figcaption style="color:#cbd5e1;text-align:center">A series resistor limits current while the reverse-biased Zener helps stabilise the output voltage.</figcaption>
+</figure>
+<p><strong>Simple circuit example:</strong> Connect a Zener diode in reverse bias across the output, with a series resistor to limit current. Check the diode's current and power ratings.</p><h3>3. Signal Detection and Demodulation</h3>
 <p>Diodes are also used in communication systems to detect signals.</p>
 <p>In an AM (Amplitude Modulation) radio receiver, a diode helps separate the original audio information from the received radio-frequency signal.</p>
 <p>This process is known as demodulation.</p>
@@ -268,7 +285,14 @@
 <p>Decorative lighting</p>
 </li>
 </ul>
-<h3>5. Circuit Protection</h3>
+<figure style="max-width:760px;margin:24px auto;padding:16px;background:#172033;border:1px solid #334155;border-radius:12px">
+<svg viewBox="0 0 640 150" role="img" aria-label="LED and current-limiting resistor connected in series to a DC supply" style="width:100%;height:auto">
+<path d="M60 70 H160 M160 50 H250 V90 H160 Z M250 70 H340 M340 45 L385 70 L340 95 Z M385 43 V97 M405 48 L435 18 M420 65 L450 35 M385 70 H550" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+<text x="205" y="32" fill="#e2e8f0" text-anchor="middle">Resistor</text><text x="365" y="125" fill="#e2e8f0" text-anchor="middle">LED</text><text x="60" y="110" fill="#e2e8f0" text-anchor="middle">DC supply</text>
+</svg>
+<figcaption style="color:#cbd5e1;text-align:center">A series resistor limits current through the forward-biased LED.</figcaption>
+</figure>
+<p><strong>Simple circuit example:</strong> Connect an LED in series with a suitable current-limiting resistor and DC supply. Choose the resistor to keep current within the LED rating.</p><h3>5. Circuit Protection</h3>
 <p>Semiconductor diodes help protect electronic circuits from unwanted electrical conditions.</p>
 <p>For example, connecting a battery with the wrong polarity can damage sensitive electronic components.</p>
 <p>A diode can be used in a protection circuit to prevent current from flowing in the wrong direction.</p>
@@ -559,6 +583,13 @@
 <p>Diodes protect circuits by blocking reverse current, limiting unwanted voltage levels, and suppressing voltage spikes. TVS diodes and flyback diodes are common examples.</p>
 <h3>10. What are the different types of semiconductor diodes?</h3>
 <p>Common types include PN junction diodes, Zener diodes, LEDs, photodiodes, Schottky diodes, laser diodes, varactor diodes, and tunnel diodes.</p>
+<h2>Related Physics Learning Resources</h2>
+<p>Continue learning about the electrical principles and components used in electronic circuits:</p>
+<ul>
+<li><a href="/coulombs-law-practice-problems-with-answers.html">Coulomb's Law: Practice Problems with Answers</a></li>
+<li><a href="/how-does-a-capacitor-store-electrical-energy.html">How Does a Capacitor Store Electrical Energy?</a></li>
+<li><a href="/why-is-the-electric-field-inside-a-conductor-zero.html">Why Is the Electric Field Inside a Conductor Zero?</a></li>
+</ul>
 <h2>Conclusion</h2>
 <p>Semiconductor diodes are essential components in modern electronics. Their ability to control the direction of electric current makes them useful in a wide range of applications.</p>
 <p>From converting AC into DC and regulating voltage to producing light and detecting optical signals, different types of diodes perform important functions in electronic systems.</p>
